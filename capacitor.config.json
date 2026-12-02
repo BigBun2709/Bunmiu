@@ -1,0 +1,11 @@
+{
+  "appId": "com.bigbun2709.bunmiu",
+  "appName": "Bunmiu",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}

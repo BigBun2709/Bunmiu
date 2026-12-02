@@ -1,0 +1,49 @@
+# =====================================================================
+#  Codemagic — tự động build app iOS trên máy Mac đám mây và đưa lên
+#  TestFlight / App Store Connect. Không cần máy Mac riêng.
+#  Hướng dẫn chi tiết: docs/HUONG-DAN-DUA-LEN-APP-STORE.md
+# =====================================================================
+workflows:
+  ios-app-store:
+    name: Bunmiu iOS → App Store
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      # Tên khoá API App Store Connect anh đặt trong Codemagic (Team settings → Integrations)
+      app_store_connect: Bunmiu ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.bigbun2709.bunmiu
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 24
+      xcode: latest
+    triggering:
+      # Chỉ build khi anh bấm "Start new build" (không tự chạy mỗi lần sửa code)
+      events: []
+    scripts:
+      - name: Cài thư viện
+        script: npm ci
+      - name: Chép game vào dự án iOS
+        script: npx cap sync ios
+      - name: Cài chứng chỉ ký app
+        script: xcode-project use-profiles
+      - name: Tăng số bản build
+        script: |
+          cd ios/App
+          agvtool new-version -all $((BUILD_NUMBER + 1))
+      - name: Build file .ipa
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Tự gửi lên TestFlight để anh cài thử trên iPhone trước khi phát hành
+        submit_to_testflight: true

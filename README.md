@@ -10,4 +10,12 @@ Toàn bộ hình ảnh, nhạc và âm thanh được tạo bằng code (không 
 - Hệ thống MÁU 100 HP; quái yếu 3 lần, quái vừa 2 lần, quái mạnh 1 lần là thua.
 - Mỗi màn đúng 1 Táo, 1 Ớt, 1 Sao, 1 Tim; 50 xu ₿ = +1 mạng. Song ngữ Việt – Anh.
 
-Lộ trình: Giai đoạn 2 (hoàn thiện game) → Giai đoạn 3 (đóng gói Capacitor cho Android/iOS) → Giai đoạn 4 (đăng cửa hàng).
+## App iOS (Giai đoạn 3)
+
+- Đóng gói bằng **Capacitor 9** (Swift Package Manager) — thư mục `ios/`. Bundle ID: `com.bigbun2709.bunmiu`.
+- Chỉ màn hình ngang, toàn màn hình, iPhone (iPad chạy chế độ phóng to). Biểu tượng & màn chờ: `assets/` → `npm run assets`.
+- Build trên máy Mac đám mây: `codemagic.yaml` (tự gửi lên TestFlight).
+- Hướng dẫn phát hành từng bước: **[docs/HUONG-DAN-DUA-LEN-APP-STORE.md](docs/HUONG-DAN-DUA-LEN-APP-STORE.md)**
+- Nội dung điền sẵn cho App Store: [docs/APP-STORE-THONG-TIN.md](docs/APP-STORE-THONG-TIN.md) · Ảnh chụp: `store/screenshots/` · Chính sách quyền riêng tư: `docs/privacy.html`
+
+Sau khi sửa game trong `www/`: chạy `npx cap sync ios` (cần Node 24).
