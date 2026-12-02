@@ -50,50 +50,56 @@ resize();
    ===================================================================== */
 const TXT = {
   vi: {
-    title1: 'BUNMIU', title2: 'CỨU HOÀNG TỬ', sub: 'Chạy • Nhảy • Bắn quái • Giải cứu 3 hoàng tử!',
+    title1: 'BUNMIU', title2: 'CỨU HOÀNG TỬ', sub: 'Chạy • Nhảy • Đánh trùm • Giải cứu 5 hoàng tử!',
     play: 'CHƠI NGAY', levels: 'CHỌN MÀN', select: 'CHỌN MÀN CHƠI', back: '◀ QUAY LẠI', level: 'MÀN',
     score: 'ĐIỂM', time: 'GIỜ', best: 'Kỷ lục', paused: 'TẠM DỪNG', resume: 'CHƠI TIẾP', menu: 'VỀ MENU',
-    retry: 'CHƠI LẠI', over: 'HẾT LƯỢT CHƠI', win: 'CHIẾN THẮNG!', winSub: 'Bunmiu đã cứu cả 3 hoàng tử!',
+    retry: 'CHƠI LẠI', over: 'HẾT LƯỢT CHƠI', win: 'CHIẾN THẮNG!', winSub: 'Bunmiu đã cứu cả 5 hoàng tử!',
     clear: 'HOÀN THÀNH MÀN!', cheer: 'Hoan hô! Chúc mừng!', rescued: 'Bunmiu đã cứu', checkpoint: 'ĐIỂM LƯU!',
     oneup: '+1 MẠNG', fromCp: 'Tiếp tục từ điểm lưu', rotate1: 'Hãy xoay ngang', rotate2: 'điện thoại để chơi',
     jump: 'NHẢY', fire: 'BẮN', wind: 'GIÓ', princes: 'Hoàng tử đã cứu',
-    hp: 'MÁU', gear: 'TRANG BỊ', gearTitle: 'TRANG BỊ CỦA BUNMIU', slots: ['Mũ', 'Áo giáp', 'Giày'], tiers: ['', 'Đồng', 'Bạc', 'Vàng'],
-    none: 'Chưa có', maxhp: 'Máu tối đa', gearHint: 'Hạ quái để nhặt trang bị tốt hơn! Đồng → Bạc → Vàng',
-    loot: 'Hạ quái rơi đồ: 🧪 bình máu, mũ, áo giáp, giày → tăng MÁU tối đa',
+    hp: 'MÁU', bossWarn: 'TRÙM XUẤT HIỆN!', bossDown: 'ĐÃ HẠ TRÙM!', checkpoint2: 'ĐIỂM LƯU TRƯỚC TRÙM!',
     hintT: 'Nút ◀ ▶ để chạy • NHẢY (giữ lâu nhảy cao hơn) • BẮN khi ăn Ớt',
     hintK: '← → chạy • SPACE nhảy (giữ lâu nhảy cao) • X bắn • P tạm dừng',
     items: '🍎 Táo: lớn lên  🌶 Ớt: bắn lửa  ⭐ Sao: bất tử  ❤ Tim: +1 mạng  ₿ 50 xu: +1 mạng',
-    prince: ['Hoàng tử Kem', 'Hoàng tử Đậu', 'Hoàng tử Mochi'],
-    names: ['Đồng Cỏ Xanh', 'Đồi Lộng Gió', 'Hang Pha Lê', 'Hoàng Hôn Rực Rỡ', 'Sa Mạc Nắng',
-      'Xứ Sở Mây', 'Núi Tuyết', 'Đêm Sao Lấp Lánh', 'Hang Sâu Thẳm', 'Lâu Đài Lửa'],
-    tips: ['Đạp Nhớt Xanh, đập hộp ? tìm Táo! Quái bị hạ có thể rơi đồ.', 'Gió mạnh! Nhảy lên lò xo. Coi chừng Cây Phun Hạt bắn!',
-      'Hang có Dơi bay. Bục đá sẽ rơi khi bạn đứng lên!', 'Đi bục di chuyển qua vực. Ong biết bắn kim rồi đó!',
-      'Coi chừng gai xương rồng và súng thần công!', 'Trên mây nhảy nhẹ như bay. Cẩn thận Phù Thủy Ma bắn phép!',
-      'Băng rất trơn! Người Đá rất khỏe, chạm vào là mất nhiều máu.', 'Trời tối quá! Chỉ thấy quanh Bunmiu thôi.',
-      'Hang sâu tối om, có bục rơi và đạn pháo!', 'Né thanh lửa xoay và dung nham nóng bỏng!'],
+    bossHint: '👑 Cứ 3 màn có 1 TRÙM canh giữ hoàng tử — nhảy lên đầu trùm để đánh!',
+    prince: ['Hoàng tử Kem', 'Hoàng tử Đậu', 'Hoàng tử Mochi', 'Hoàng tử Bánh Bao', 'Hoàng tử Cốm'],
+    bosses: ['VUA NHỚT', 'PHÙ THỦY BÓNG TỐI', 'NGƯỜI ĐÁ KHỔNG LỒ', 'ONG CHÚA', 'RỒNG LỬA'],
+    names: ['Đồng Cỏ Xanh', 'Đồi Lộng Gió', 'Hang Pha Lê', 'Hoàng Hôn Rực Rỡ', 'Rừng Rậm Nhiệt Đới',
+      'Sa Mạc Nắng', 'Xứ Sở Kẹo Ngọt', 'Xứ Sở Mây', 'Mùa Thu Vàng', 'Núi Tuyết',
+      'Đêm Sao Lấp Lánh', 'Hang Băng Giá', 'Hang Sâu Thẳm', 'Núi Lửa', 'Lâu Đài Rồng'],
+    tips: ['Đạp Nhớt Xanh, đập hộp ? tìm Táo để lớn lên!', 'Gió mạnh! Nhảy lên lò xo. Coi chừng Cây Phun Hạt bắn!',
+      'Bục đá rơi khi đứng lên! Cuối màn có VUA NHỚT canh giữ.', 'Đi bục di chuyển qua vực. Ong biết bắn kim rồi đó!',
+      'Rừng rậm nhiều Ếch nhảy và Cây Phun Hạt!', 'Coi chừng gai và súng thần công! Cuối màn: PHÙ THỦY BÓNG TỐI.',
+      'Xứ kẹo ngọt! Lò xo kẹo dẻo bật thật cao.', 'Trên mây nhảy nhẹ như bay. Đừng rơi nhé!',
+      'Gió thu thổi lá bay! Cuối màn: NGƯỜI ĐÁ KHỔNG LỒ.', 'Mặt băng rất trơn! Người Đá chạm vào là mất nhiều máu.',
+      'Trời tối! Quái và đạn phát sáng, hãy để ý.', 'Hang băng trơn và tối! Cuối màn: ONG CHÚA.',
+      'Hang sâu có bục rơi và đạn pháo!', 'Núi lửa: né dung nham và thanh lửa xoay!', 'Trận cuối! Hạ RỒNG LỬA để cứu hoàng tử cuối cùng!'],
   },
   en: {
-    title1: 'BUNMIU', title2: 'SAVES THE PRINCE', sub: 'Run • Jump • Blast • Rescue 3 princes!',
+    title1: 'BUNMIU', title2: 'SAVES THE PRINCE', sub: 'Run • Jump • Beat bosses • Rescue 5 princes!',
     play: 'PLAY', levels: 'LEVELS', select: 'SELECT LEVEL', back: '◀ BACK', level: 'LEVEL',
     score: 'SCORE', time: 'TIME', best: 'Best', paused: 'PAUSED', resume: 'RESUME', menu: 'MENU',
-    retry: 'RETRY', over: 'GAME OVER', win: 'YOU WIN!', winSub: 'Bunmiu rescued all 3 princes!',
+    retry: 'RETRY', over: 'GAME OVER', win: 'YOU WIN!', winSub: 'Bunmiu rescued all 5 princes!',
     clear: 'STAGE CLEAR!', cheer: 'Hooray! Congratulations!', rescued: 'Bunmiu rescued', checkpoint: 'CHECKPOINT!',
     oneup: '1 UP', fromCp: 'Continue from checkpoint', rotate1: 'Please rotate', rotate2: 'your phone to play',
     jump: 'JUMP', fire: 'FIRE', wind: 'WIND', princes: 'Princes rescued',
-    hp: 'HP', gear: 'GEAR', gearTitle: "BUNMIU'S GEAR", slots: ['Helmet', 'Armor', 'Boots'], tiers: ['', 'Bronze', 'Silver', 'Gold'],
-    none: 'None', maxhp: 'Max HP', gearHint: 'Defeat monsters for better gear! Bronze → Silver → Gold',
-    loot: 'Defeated foes drop: 🧪 potions, helmets, armor, boots → more max HP',
+    hp: 'HP', bossWarn: 'BOSS FIGHT!', bossDown: 'BOSS DEFEATED!', checkpoint2: 'BOSS CHECKPOINT!',
     hintT: '◀ ▶ to run • JUMP (hold to jump higher) • FIRE after a Chili',
     hintK: '← → run • SPACE jump (hold = higher) • X fire • P pause',
     items: '🍎 Apple: grow  🌶 Chili: fire  ⭐ Star: invincible  ❤ Heart: 1up  ₿ 50 coins: 1up',
-    prince: ['Prince Cream', 'Prince Bean', 'Prince Mochi'],
-    names: ['Green Meadow', 'Windy Hills', 'Crystal Cave', 'Golden Sunset', 'Sunny Desert',
-      'Cloud Kingdom', 'Snowy Peaks', 'Starry Night', 'Deep Cavern', 'Fire Castle'],
-    tips: ['Stomp Slimes, hit ? blocks for the Apple! Defeated foes may drop loot.', 'Strong wind! Use springs. Watch out for Spitter Plants!',
-      'Watch out for Bats. Stone ledges fall when you stand on them!', 'Ride the moving platforms. Bees can shoot stingers now!',
-      'Beware of cactus spikes and cannons!', 'Floaty jumps up here. Beware of the Ghost Mage\'s magic!',
-      'Slippery ice! Stone Golems are strong — a touch hurts a lot.', 'So dark! You can only see around Bunmiu.',
-      'Dark cavern with falling ledges and cannonballs!', 'Dodge the spinning fire bars and hot lava!'],
+    bossHint: '👑 Every 3 levels a BOSS guards a prince — jump on its head to hit it!',
+    prince: ['Prince Cream', 'Prince Bean', 'Prince Mochi', 'Prince Bun', 'Prince Rice'],
+    bosses: ['KING SLIME', 'SHADOW WIZARD', 'GIANT GOLEM', 'QUEEN BEE', 'FIRE DRAGON'],
+    names: ['Green Meadow', 'Windy Hills', 'Crystal Cave', 'Golden Sunset', 'Tropical Jungle',
+      'Sunny Desert', 'Candy Land', 'Cloud Kingdom', 'Golden Autumn', 'Snowy Peaks',
+      'Starry Night', 'Frozen Cave', 'Deep Cavern', 'Volcano', 'Dragon Castle'],
+    tips: ['Stomp the Green Slimes and hit ? blocks for the Apple!', 'Strong wind! Use springs. Watch out for Spitter Plants!',
+      'Ledges fall when you stand on them! KING SLIME waits at the end.', 'Ride the moving platforms. Bees can shoot stingers now!',
+      'The jungle is full of Frogs and Spitter Plants!', 'Beware of spikes and cannons! Boss: SHADOW WIZARD.',
+      'Candy Land! Jelly springs bounce you sky-high.', 'Floaty jumps up here. Don\'t fall!',
+      'Autumn wind blows the leaves! Boss: GIANT GOLEM.', 'Slippery ice! Golems hurt a lot.',
+      'Dark night! Monsters and bullets glow — stay alert.', 'Icy and dark! Boss: QUEEN BEE.',
+      'Deep cavern with falling ledges and cannonballs!', 'Volcano: dodge the lava and fire bars!', 'Final battle! Defeat the FIRE DRAGON!'],
   },
 };
 let LANG = 'vi';
@@ -145,7 +151,6 @@ function flipped(img) {
   return c;
 }
 const EYE = '#1b1b1b', CHEEK = '#ff8fa3', SKIN = '#ffcc9e', SKIND = '#e9a476';
-const TIERC = [null, ['#e0904a', '#a0581c', '#ffc890'], ['#dfe6f2', '#8a94a8', '#ffffff'], ['#ffd23f', '#c08a00', '#fff4b0']];
 
 // ---- Bunmiu: tóc nâu buộc đuôi ngựa, nơ đỏ, váy hồng ----
 const COSTUMES = [
@@ -154,12 +159,10 @@ const COSTUMES = [
   { dress: '#ffd23f', dressD: '#e09a00', bow: '#ff7a00', shoe: '#b04a00', collar: '#fff6c0' },
 ];
 const HAIR = '#6b3416', HAIRL = '#a45a28';
-function girl(big, f, cs, gr) {
+function girl(big, f, cs) {
   const CHh = big ? 30 : 20, C = COSTUMES[cs];
-  gr = gr || [0, 0, 0];
-  const shoe = gr[2] ? TIERC[gr[2]][0] : C.shoe;
   return mkS(16, CHh, R => {
-    const SH = (x, y, w) => { R(x, y, w, 1, shoe); if (gr[2]) { R(x + 1, y - 1, w - 2, 1, shoe); R(x, y, w, 1, TIERC[gr[2]][1]); R(x + 1, y - 1, 1, 1, TIERC[gr[2]][2]); } };
+    const SH = (x, y, w) => R(x, y, w, 1, C.shoe);
     R(4, 0, 8, 1, HAIR); R(3, 1, 10, 1, HAIR); R(2, 2, 12, 3, HAIR); R(5, 1, 3, 1, HAIRL); R(4, 2, 2, 1, HAIRL);
     R(0, 4, 3, 5, HAIR); R(1, 9, 2, 2, HAIR); R(1, 5, 1, 3, HAIRL);
     R(1, 2, 3, 3, C.bow); R(2, 3, 1, 1, '#ffffff');
@@ -171,7 +174,6 @@ function girl(big, f, cs, gr) {
     R(5, 11, 7, sk - 11, C.dress); R(6, 11, 4, 1, C.collar);
     if (big) { R(5, 16, 7, 1, C.dressD); R(7, 12, 2, 1, C.collar); }
     R(4, sk, 9, hem - sk - 1, C.dress); R(3, hem - 1, 11, 2, C.dress); R(3, hem, 11, 1, C.dressD); R(4, sk, 1, hem - sk, C.dressD);
-    if (gr[1]) { const [c, cd, cl] = TIERC[gr[1]]; R(5, 11, 7, sk - 10, c); R(5, 11, 7, 1, cl); R(4, 11, 2, 2, cd); R(11, 11, 2, 2, cd); R(8, 12, 1, sk - 11, cd); R(6, 12, 1, 1, cl); }
     const al = big ? 6 : 3;
     if (f === 3) { R(12, 6, 2, 5, SKIN); R(12, 10, 2, 2, C.dress); }
     else if (f === 4) { R(13, 5, 2, 5, SKIN); R(1, 5, 2, 5, SKIN); }
@@ -184,34 +186,16 @@ function girl(big, f, cs, gr) {
     else if (f === 2) { R(7, lt, 3, lh, SKIN); SH(6, sy, 5); }
     else if (f === 3) { R(4, lt, 2, Math.max(1, lh - 1), SKIN); SH(3, sy - 1, 4); R(9, lt, 2, lh, SKIN); SH(9, sy, 4); }
     else { R(5, lt, 2, lh, SKIN); R(9, lt, 2, lh, SKIN); SH(4, sy, 4); SH(9, sy, 4); }
-    if (gr[0]) { const [c, cd, cl] = TIERC[gr[0]]; R(4, 0, 8, 1, c); R(3, 1, 10, 1, c); R(2, 2, 12, 2, c); R(2, 4, 11, 1, cd); R(5, 1, 3, 1, cl); R(4, 2, 1, 1, cl);
-      if (gr[0] === 3) { R(7, 2, 2, 1, '#ff3b5b'); R(7, 0, 2, 1, cl); } }
   });
 }
 const HCACHE = {};
 function heroSprite(big, cs, f, dir) {
-  const gr = [G.gear.hat, G.gear.armor, G.gear.boots], k = [big ? 1 : 0, cs, f, dir, gr.join('')].join('|');
-  if (!HCACHE[k]) { const r = girl(!!big, f, cs, gr); HCACHE[k] = dir ? flipped(r) : r; }
+  const k = [big ? 1 : 0, cs, f, dir].join('|');
+  if (!HCACHE[k]) { const r = girl(!!big, f, cs); HCACHE[k] = dir ? flipped(r) : r; }
   return HCACHE[k];
 }
-// ---- Trang bị (biểu tượng), bình máu ----
-function gearIcon(slot, tier) {
-  const [c, cd, cl] = TIERC[tier];
-  return mkS(14, 14, R => {
-    if (slot === 0) { R(3, 2, 8, 1, c); R(2, 3, 10, 6, c); R(1, 9, 12, 2, cd); R(4, 3, 3, 2, cl); R(6, 0, 2, 2, cd); if (tier === 3) R(6, 5, 2, 2, '#ff3b5b'); }
-    else if (slot === 1) { R(1, 1, 4, 3, cd); R(9, 1, 4, 3, cd); R(3, 2, 8, 10, c); R(4, 12, 6, 2, c); R(6, 3, 2, 9, cd); R(4, 3, 2, 3, cl); }
-    else { R(2, 1, 5, 9, c); R(2, 10, 10, 3, c); R(2, 13, 10, 1, cd); R(3, 2, 2, 6, cl); R(7, 9, 4, 1, cd); }
-  });
-}
-const GEARICON = [0, 1, 2].map(sl => [null, 1, 2, 3].map(ti => ti ? gearIcon(sl, ti) : null));
-const GEARHP = [[0, 10, 20, 30], [0, 20, 35, 50], [0, 10, 20, 30]];
-const POTION = mkS(12, 14, R => {
-  R(4, 0, 4, 2, '#a0603a'); R(4, 2, 4, 2, '#e8f0ff'); R(2, 4, 8, 2, '#e8f0ff'); R(1, 6, 10, 7, '#ff3b5b'); R(2, 13, 8, 1, '#c01a3a');
-  R(2, 6, 2, 4, '#ffb0c0'); R(5, 7, 2, 5, '#fff'); R(3, 8, 6, 2, '#fff');
-});
-
 // ---- Hoàng tử: vương miện vàng, áo màu, áo choàng đỏ ----
-const PRINCE_COL = [['#4a7aff', '#2a4ab8', '#ffe070'], ['#3ab060', '#1a7a38', '#6b3416'], ['#a05aff', '#6a2ad0', '#1b1b1b']];
+const PRINCE_COL = [['#4a7aff', '#2a4ab8', '#ffe070'], ['#3ab060', '#1a7a38', '#6b3416'], ['#a05aff', '#6a2ad0', '#1b1b1b'], ['#ff8a3a', '#c85a10', '#6b3416'], ['#2ab8b8', '#1a7a7a', '#ffe070']];
 function princeImg(i, f) {
   const [c1, c2, hair] = PRINCE_COL[i];
   return mkS(16, 26, R => {
@@ -225,7 +209,7 @@ function princeImg(i, f) {
     R(5, 20, 3, 4, '#f0f0f0'); R(9, 20, 3, 4, '#f0f0f0'); R(4, 24, 4, 2, '#5a2a1a'); R(9, 24, 4, 2, '#5a2a1a');
   });
 }
-const PRINCE = [0, 1, 2].map(i => [princeImg(i, 0), princeImg(i, 1)]);
+const PRINCE = [0, 1, 2, 3, 4].map(i => [princeImg(i, 0), princeImg(i, 1)]);
 
 // ---- Quái ----
 function slimeImg(f) {
@@ -310,6 +294,21 @@ function golemImg(f) {
   });
 }
 const GOLEM = [0, 1].map(f => { const r = golemImg(f); return [r, flipped(r)]; });
+function dragonImg(f) {
+  return mkS(36, 30, R => {
+    const Rd = '#e8402a', Rk = '#9c2414', Y = '#ffd23f', W = '#ffffff';
+    R(0, 18, 8, 4, Rd); R(2, 16, 4, 2, Rd); R(0, 14, 2, 4, Y);
+    if (f) { R(10, 0, 10, 9, Rk); R(12, 9, 6, 3, Rk); } else { R(8, 6, 12, 6, Rk); R(6, 10, 4, 3, Rk); }
+    R(6, 12, 20, 12, Rd); R(8, 10, 16, 2, Rd); R(10, 16, 14, 8, Y); R(12, 18, 10, 1, '#e0a400'); R(12, 21, 10, 1, '#e0a400');
+    R(8, 9, 2, 2, Y); R(13, 8, 2, 2, Y); R(18, 8, 2, 2, Y);
+    if (f) { R(9, 24, 5, 6, Rk); R(19, 24, 5, 5, Rk); } else { R(8, 24, 5, 5, Rk); R(20, 24, 5, 6, Rk); }
+    R(22, 6, 6, 9, Rd); R(24, 2, 10, 8, Rd); R(32, 5, 4, 4, Rd);
+    R(25, 0, 2, 3, W); R(29, 0, 2, 3, W); R(28, 4, 2, 2, W); R(29, 4, 1, 2, EYE); R(34, 6, 1, 1, Rk); R(30, 9, 6, 1, Rk); R(31, 10, 1, 1, W); R(34, 10, 1, 1, W);
+  });
+}
+const DRAGON = [0, 1].map(f => { const r = dragonImg(f); return [r, flipped(r)]; });
+const CROWN = mkS(12, 7, R => { const Y = '#ffd23f'; R(0, 3, 12, 4, Y); R(0, 0, 2, 3, Y); R(5, 0, 2, 3, Y); R(10, 0, 2, 3, Y); R(5, 4, 2, 2, '#ff3b5b'); R(1, 4, 1, 1, '#4ae0ff'); R(10, 4, 1, 1, '#4ae0ff'); });
+const ROCK = mkS(10, 10, R => { R(2, 0, 6, 10, '#8a8a96'); R(0, 2, 10, 6, '#8a8a96'); R(2, 2, 3, 2, '#c8c8d4'); R(6, 6, 3, 2, '#5a5a66'); });
 const SEED = mkS(6, 6, R => { R(1, 0, 4, 6, '#7a4a1a'); R(0, 1, 6, 4, '#7a4a1a'); R(1, 1, 2, 2, '#c08a4a'); });
 const ORB = [0, 1].map(f => mkS(8, 8, R => { R(2, 0, 4, 8, '#c060ff'); R(0, 2, 8, 4, '#c060ff'); R(1, 1, 6, 6, '#c060ff'); R(f ? 2 : 3, f ? 2 : 3, 3, 3, '#ffd0ff'); }, '#3a0a5a'));
 const STING = mkS(6, 6, R => { R(2, 0, 2, 6, '#2a1a10'); R(1, 1, 4, 3, '#ffd23f'); R(2, 4, 2, 2, '#2a1a10'); });
@@ -418,13 +417,23 @@ const THEMES = {
   sky: { sky: ['#8ad0ff', '#e8f8ff'], top: '#ffffff', topD: '#b8d8f8', topL: '#ffffff', base: '#e8f4ff', baseD: '#b0d0f0', baseL: '#ffffff',
     hill: null, cloud: '#ffffff', deco: null, music: 0, cloudGround: true, hard: ['#ffffff', '#e8f4ff', '#a8c8e8', '#6a8ab0'] },
   snow: { sky: ['#9ab8e8', '#e8f0ff'], top: '#ffffff', topD: '#a8c8f0', topL: '#ffffff', base: '#6a7a9a', baseD: '#3a4a6a', baseL: '#9aaac8',
-    hill: null, cloud: '#ffffff', deco: 'pine', music: 0, snowfall: true, mountains: true, hard: ['#ffffff', '#a8e0ff', '#5aa0d8', '#2a5a8a'] },
+    hill: null, cloud: '#ffffff', deco: 'pine', music: 0, snowfall: 'rgba(255,255,255,0.85)', mountains: ['#8aa0c8', '#ffffff'], hard: ['#ffffff', '#a8e0ff', '#5aa0d8', '#2a5a8a'] },
   night: { sky: ['#0b1640', '#2e4488'], top: '#3cb0c8', topD: '#1a6a7a', topL: '#90e8f8', base: '#4a4f7b', baseD: '#262a4b', baseL: '#7a80b0',
     hill: '#1b2a58', hillD: '#0c1630', cloud: '#4d5b8c', deco: 'bush', music: 1, stars: true, hard: ['#a8b0e0', '#5a6098', '#2a3060', '#10142a'] },
   deep: { sky: ['#0a0612', '#1a0e2a'], top: '#8a5ad0', topD: '#4a2a8a', topL: '#c8a0ff', base: '#3a2a4a', baseD: '#1a1028', baseL: '#6a5a8a',
     hill: '#1a1028', hillD: '#0a0614', cloud: null, deco: 'mushroom', music: 1, ceil: true, dark: true, specks: 'rgba(200,140,255,', hard: ['#c8a0ff', '#6a4a9a', '#2a1a4a', '#0a0614'] },
   castle: { sky: ['#1a0808', '#4a1010'], top: '#8a8a9a', topD: '#4a4a5a', topL: '#c8c8d8', base: '#6a6a7a', baseD: '#3a3a48', baseL: '#9a9aaa',
     hill: null, cloud: null, deco: null, music: 1, ceil: true, lava: true, dark: true, specks: 'rgba(255,120,60,', hard: ['#c8c8d8', '#7a7a8a', '#3a3a48', '#141418'] },
+  jungle: { sky: ['#3aa0c8', '#b8f0d0'], top: '#3ab040', topD: '#1a7a20', topL: '#9af070', base: '#7a4a2a', baseD: '#4a2a14', baseL: '#a8704a',
+    hill: '#1a7a3a', hillD: '#0a4a1a', cloud: '#e8fff0', deco: 'fern', music: 0, bigHills: true, vines: true, hard: ['#c8f0a0', '#5a9a3a', '#2a5a1a', '#0a2a08'] },
+  candy: { sky: ['#ffa8d8', '#fff0fa'], top: '#ff6ab0', topD: '#d03a80', topL: '#ffd0e8', base: '#d89a5a', baseD: '#9a6030', baseL: '#f8c890',
+    hill: '#7ae0c0', hillD: '#3ab090', cloud: '#ffffff', deco: 'lollipop', music: 0, hard: ['#fff0a0', '#ffb830', '#c87a10', '#5a3008'] },
+  autumn: { sky: ['#ffb060', '#fff0c8'], top: '#e88a2a', topD: '#a85a10', topL: '#ffc870', base: '#8a5a3a', baseD: '#5a3418', baseL: '#b88860',
+    hill: '#d8702a', hillD: '#9a4810', cloud: '#fff4e0', deco: 'maple', music: 0, sun: true, hard: ['#ffd0a8', '#c8701c', '#7a3a08', '#2a1004'] },
+  icecave: { sky: ['#06142a', '#12345a'], top: '#a8f0ff', topD: '#5ab0d8', topL: '#ffffff', base: '#3a6a9a', baseD: '#1a3a6a', baseL: '#6a9ac8',
+    hill: '#0a2040', hillD: '#06142a', cloud: null, deco: 'crystal', music: 1, ceil: true, dark: true, specks: 'rgba(160,240,255,', hard: ['#ffffff', '#a8e0ff', '#5aa0d8', '#2a5a8a'] },
+  volcano: { sky: ['#2a0606', '#8a2a0a'], top: '#6a5a5a', topD: '#2a2020', topL: '#9a8a8a', base: '#3a2a2a', baseD: '#1a1010', baseL: '#5a4a4a',
+    hill: null, cloud: null, deco: null, music: 1, lava: true, dark: true, mountains: ['#3a1410', '#ff5a1a'], snowfall: 'rgba(255,140,60,0.8)', hard: ['#8a6a6a', '#4a3434', '#2a1a1a', '#100808'] },
 };
 const TILESETS = {};
 for (const k in THEMES) {
@@ -443,7 +452,7 @@ for (const k in THEMES) {
     }),
     hard: hardImg(...th.hard),
     plat: mk(16, 8, R => {
-      if (th.cloudGround) { R(0, 0, 16, 8, '#ffffff'); R(0, 6, 16, 2, '#c8e0f8'); R(3, 1, 3, 1, '#e8f4ff'); }
+      if (th.cloudGround) { R(0, 0, 16, 8, OUT); R(1, 1, 14, 6, '#ff9a2a'); R(1, 1, 14, 1, '#ffd090'); R(1, 6, 14, 1, '#b85a10'); R(7, 1, 1, 6, '#b85a10'); R(3, 3, 2, 2, '#5a2a08'); R(11, 3, 2, 2, '#5a2a08'); }
       else { R(0, 0, 16, 8, OUT); R(1, 1, 14, 6, th.hard[1]); R(1, 1, 14, 1, th.hard[0]); R(1, 6, 14, 1, th.hard[2]); R(3, 3, 2, 2, th.hard[3]); R(11, 3, 2, 2, th.hard[3]); }
     }),
     fall: mk(16, 8, R => {
@@ -462,6 +471,11 @@ const DECO = {
     R(7, 20, 2, 6, '#6a3a1a'); R(6, 0, 4, 4, G); R(4, 4, 8, 5, G); R(2, 9, 12, 6, G); R(0, 15, 16, 5, G);
     R(6, 0, 4, 2, W); R(4, 4, 3, 1, W); R(9, 4, 3, 1, W); R(2, 9, 4, 1, W); R(10, 9, 4, 1, W); R(0, 15, 5, 1, W); R(11, 15, 5, 1, W); }),
   crystal: mkS(12, 14, R => { R(4, 0, 4, 14, '#7af0ff'); R(0, 5, 4, 9, '#c88aff'); R(8, 3, 4, 11, '#5ab8ff'); R(5, 1, 1, 10, '#e8ffff'); }),
+  fern: mkS(20, 14, R => { const G = '#2a9a3a', D = '#1a6a20';
+    R(9, 4, 2, 10, D); R(2, 2, 7, 2, G); R(0, 4, 4, 2, G); R(11, 1, 7, 2, G); R(16, 3, 4, 2, G); R(4, 7, 5, 2, G); R(11, 6, 6, 2, G); R(3, 10, 6, 2, G); R(11, 10, 6, 2, G); }),
+  lollipop: mkS(14, 24, R => { R(6, 12, 2, 12, '#ffffff'); R(2, 1, 10, 10, '#ff5aa0'); R(1, 3, 12, 6, '#ff5aa0'); R(4, 3, 6, 6, '#fff0a0'); R(6, 5, 2, 2, '#ff5aa0'); R(3, 2, 2, 2, '#ffd0e8'); }),
+  maple: mkS(24, 30, R => { R(10, 18, 4, 12, '#6a3a1a'); R(4, 4, 16, 14, '#e8602a'); R(1, 8, 22, 8, '#e8602a'); R(7, 1, 10, 4, '#ff9a30');
+    R(5, 6, 4, 3, '#ffb030'); R(14, 9, 5, 3, '#c8401a'); R(2, 12, 4, 3, '#ffb030'); R(9, 14, 6, 3, '#c8401a'); }),
   mushroom: mkS(14, 14, R => { R(5, 7, 4, 7, '#e8e0d0'); R(1, 2, 12, 5, '#40e0a0'); R(3, 0, 8, 2, '#40e0a0'); R(3, 3, 2, 2, '#e8fff0'); R(9, 2, 2, 2, '#e8fff0'); }),
 };
 
@@ -551,6 +565,8 @@ function sfx(n) {
     case 'heal': seq([660, 880, 1100], 0.06, 'triangle', 0.15); break;
     case 'equip': seq([392, 523, 659, 784, 1047, 1319], 0.06, 'square', 0.06); noise(tm, 0.1, 0.08, 3000); break;
     case 'hit': tone(300, tm, 0.08, 'square', 0.08, null, 150); break;
+    case 'bossroar': tone(160, tm, 0.9, 'sawtooth', 0.12, null, 40); noise(tm, 0.8, 0.2, 400); break;
+    case 'bosshit': tone(420, tm, 0.18, 'square', 0.1, null, 90); noise(tm, 0.12, 0.15, 1200); break;
     case 'rescue': seq([523, 659, 784, 1047, 1319, 1047, 1319, 1568, 2093], 0.13, 'triangle', 0.18); break;
   }
 }
@@ -559,6 +575,8 @@ const SONGS = [
           [72,1],[76,1],[79,1],[84,1],[83,1],[81,1],[79,2],[77,1],[76,1],[74,1],[71,1],[72,4]], bass: [48, 53, 48, 43, 48, 53, 43, 48], beat: 0.19 },
   { mel: [[69,1],[72,1],[76,1],[72,1],[74,1],[77,1],[76,2],[72,1],[71,1],[69,1],[71,1],[72,2],[64,2],
           [69,1],[72,1],[76,1],[81,1],[79,1],[77,1],[76,2],[74,1],[72,1],[71,1],[68,1],[69,4]], bass: [45, 50, 45, 40, 45, 50, 40, 45], beat: 0.2 },
+  { mel: [[64,1],[67,1],[71,1],[67,1],[72,1],[71,1],[67,2],[64,1],[63,1],[64,1],[67,1],[71,2],[59,2],
+          [64,1],[67,1],[71,1],[76,1],[75,1],[72,1],[71,2],[69,1],[67,1],[66,1],[63,1],[64,4]], bass: [40, 45, 40, 47, 40, 45, 47, 40], beat: 0.15 },
 ];
 for (const s of SONGS) { s.slot = []; let b = 0; for (const [n, l] of s.mel) { s.slot[b] = [n, l]; b += l; } }
 let musicOn = false, mNext = 0, mBeat = 0;
@@ -567,7 +585,7 @@ function startMusic() { if (!AC) return; musicOn = true; mNext = AC.currentTime 
 function stopMusic() { musicOn = false; }
 function musicTick() {
   if (!AC || !musicOn) return;
-  const song = SONGS[THEMES[LV.theme].music];
+  const song = SONGS[LV.bossOn && !LV.bossDone ? 2 : THEMES[LV.theme].music];
   const beat = hero && hero.star > 0 ? 0.13 : song.beat;
   while (mNext < AC.currentTime + 0.3) {
     const i = mBeat % 32, m = song.slot[i];
@@ -580,30 +598,31 @@ function musicTick() {
 }
 
 /* =====================================================================
-   THIẾT KẾ 10 MÀN — mỗi màn một bộ "mảnh ghép" và cơ chế riêng
+   THIẾT KẾ 15 MÀN — mỗi màn một bộ "mảnh ghép" và cơ chế riêng
    ===================================================================== */
 const LEVELDEFS = [
-  { theme: 'day', body: 110, seed: 16, chunks: { flat: 3, qrow: 3, pillars: 2, gap: 2, stairs: 1, bridge: 1 }, foes: { slime: 1 }, flyer: 'bee' },
-  { theme: 'hills', body: 120, seed: 14, chunks: { flat: 2, qrow: 2, spring: 3, gap: 2, plateau: 2, pillars: 1 }, foes: { slime: 2, frog: 2 }, flyer: 'bee', wind: true },
-  { theme: 'cave', body: 125, seed: 2, chunks: { flat: 2, qrow: 2, fallers: 3, bridge: 2, flyers: 2, pillars: 1 }, foes: { slime: 2, beetle: 1 }, flyer: 'bat' },
-  { theme: 'sunset', body: 130, seed: 51, chunks: { flat: 2, qrow: 2, movers: 3, spring: 2, flyers: 2, gap: 1 }, foes: { slime: 2, frog: 1 }, flyer: 'bee' },
-  { theme: 'desert', body: 135, seed: 8, chunks: { flat: 2, qrow: 2, cannon: 3, spikes: 3, plateau: 2, gap: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bee' },
-  { theme: 'sky', body: 130, seed: 5, chunks: { platforms: 3, movers: 3, gap: 2, flyers: 2, qrow: 1 }, foes: { slime: 1 }, flyer: 'bee', lowgrav: true },
-  { theme: 'snow', body: 140, seed: 41, chunks: { flat: 2, qrow: 2, fallers: 2, gap: 2, stairs: 2, pillars: 1, spring: 1 }, foes: { frog: 2, slime: 1, beetle: 1 }, flyer: 'bat', ice: true },
-  { theme: 'night', body: 145, seed: 24, chunks: { flat: 2, qrow: 2, flyers: 3, platforms: 2, gap: 2, bridge: 1 }, foes: { slime: 2, beetle: 1 }, flyer: 'bat', darkness: 0.5 },
-  { theme: 'deep', body: 150, seed: 40, chunks: { fallers: 3, cannon: 2, flyers: 2, qrow: 2, gap: 2, pillars: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bat', darkness: 0.6 },
-  { theme: 'castle', body: 155, seed: 41, chunks: { firebar: 3, movers: 3, cannon: 2, spikes: 2, gap: 1, qrow: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bat' },
+  { theme: 'day', body: 105, seed: 16, chunks: { flat: 3, qrow: 3, pillars: 2, gap: 2, stairs: 1, bridge: 1 }, foes: { slime: 1 }, flyer: 'bee' },
+  { theme: 'hills', body: 110, seed: 35, chunks: { flat: 2, qrow: 2, spring: 3, gap: 2, plateau: 2, pillars: 1 }, foes: { slime: 2, frog: 2, spitter: 1 }, flyer: 'bee', wind: true },
+  { theme: 'cave', body: 110, seed: 38, chunks: { flat: 2, qrow: 2, fallers: 3, bridge: 2, flyers: 2, pillars: 1 }, foes: { slime: 2, beetle: 1, spitter: 1 }, flyer: 'bat' },
+  { theme: 'sunset', body: 120, seed: 31, chunks: { flat: 2, qrow: 2, movers: 3, spring: 2, flyers: 2, gap: 1 }, foes: { slime: 2, frog: 1, spitter: 1 }, flyer: 'bee' },
+  { theme: 'jungle', body: 125, seed: 2, chunks: { flat: 2, qrow: 2, platforms: 3, flyers: 2, gap: 2, spring: 1, plateau: 1 }, foes: { frog: 2, slime: 1, spitter: 2 }, flyer: 'bee' },
+  { theme: 'desert', body: 120, seed: 6, chunks: { flat: 2, qrow: 2, cannon: 3, spikes: 3, plateau: 2, gap: 1 }, foes: { beetle: 1, slime: 2, spitter: 1 }, flyer: 'bee' },
+  { theme: 'candy', body: 130, seed: 5, chunks: { flat: 2, qrow: 3, spring: 3, movers: 2, bridge: 1, gap: 1 }, foes: { slime: 2, frog: 2, beetle: 1 }, flyer: 'bee' },
+  { theme: 'sky', body: 130, seed: 37, chunks: { platforms: 3, movers: 3, gap: 2, flyers: 2, qrow: 1 }, foes: { slime: 2, mage: 1, spitter: 1 }, flyer: 'bee', lowgrav: true },
+  { theme: 'autumn', body: 125, seed: 56, chunks: { flat: 2, qrow: 2, fallers: 2, gap: 2, stairs: 1, spring: 1, pillars: 1 }, foes: { frog: 2, slime: 1, beetle: 1, spitter: 1 }, flyer: 'bee', wind: true },
+  { theme: 'snow', body: 135, seed: 2, chunks: { flat: 2, qrow: 2, fallers: 2, gap: 2, stairs: 2, pillars: 1, spring: 1 }, foes: { frog: 2, slime: 1, beetle: 1, golem: 1 }, flyer: 'bat', ice: true },
+  { theme: 'night', body: 140, seed: 24, chunks: { flat: 2, qrow: 2, flyers: 3, platforms: 2, gap: 2, bridge: 1 }, foes: { slime: 2, beetle: 1, mage: 1, spitter: 1 }, flyer: 'bat', darkness: 0.42 },
+  { theme: 'icecave', body: 130, seed: 18, chunks: { flat: 2, qrow: 2, fallers: 2, flyers: 2, gap: 2, pillars: 1 }, foes: { beetle: 1, frog: 1, golem: 1, spitter: 1 }, flyer: 'bat', ice: true, darkness: 0.38 },
+  { theme: 'deep', body: 145, seed: 19, chunks: { fallers: 3, cannon: 2, flyers: 2, qrow: 2, gap: 2, pillars: 1 }, foes: { beetle: 2, golem: 1, mage: 1, spitter: 1 }, flyer: 'bat', darkness: 0.48 },
+  { theme: 'volcano', body: 145, seed: 14, chunks: { firebar: 2, cannon: 2, movers: 2, spikes: 2, gap: 2, qrow: 1, flat: 1 }, foes: { beetle: 2, golem: 1, spitter: 1 }, flyer: 'bat' },
+  { theme: 'castle', body: 140, seed: 21, chunks: { firebar: 3, movers: 3, cannon: 2, spikes: 2, gap: 1, qrow: 1 }, foes: { beetle: 2, golem: 1, mage: 1, spitter: 1 }, flyer: 'bat' },
 ];
-const FOES = [{ slime: 1 }, { slime: 2, frog: 2, spitter: 1 }, { slime: 2, beetle: 1, spitter: 1 }, { slime: 2, frog: 1, spitter: 1 },
-  { beetle: 1, slime: 2, spitter: 1 }, { slime: 2, mage: 1, spitter: 1 }, { frog: 2, slime: 1, beetle: 1, golem: 1 },
-  { slime: 2, beetle: 1, mage: 1, spitter: 1 }, { beetle: 2, golem: 1, mage: 1, spitter: 1 }, { beetle: 2, golem: 2, mage: 1, spitter: 1 }];
-LEVELDEFS.forEach((d, i) => { d.foes = FOES[i]; });
 function rng(seed) { let s = (seed * 2654435761) >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function wpick(r, W) { const ks = Object.keys(W), tot = ks.reduce((a, k) => a + W[k], 0); let v = r() * tot; for (const k of ks) { v -= W[k]; if (v < 0) return k; } return ks[0]; }
 
 function buildLevel(idx) {
   const def = LEVELDEFS[idx], th = THEMES[def.theme], r = rng(def.seed * 7919 + idx);
-  const d = idx / 9 * 0.8;
+  const d = idx / 14 * 0.75;
   const MAXW = 420;
   const L = { theme: def.theme, def, g: Array.from({ length: ROWS }, () => new Array(MAXW).fill('.')),
     ents: [], content: {}, multi: {}, deco: [], plats: [], bars: [], flagX: 0, checkX: 3, w: MAXW };
@@ -660,7 +679,7 @@ function buildLevel(idx) {
     spikes(x) { const n = 11; b.ground(x, x + n); const k = 2 + (r() < d ? 1 : 0);
       for (let i = 0; i < k; i++) b.t(x + 4 + i, 12, 'Z'); b.coins(x + 4, 8, k); return n; },
     firebar(x) { const n = 12; b.ground(x, x + n); b.t(x + 6, 8, 'S');
-      L.bars.push({ cx: (x + 6) * 16 + 8, cy: 8 * 16 + 8, n: 5 + (d > 0.6 ? 1 : 0), sp: (r() < 0.5 ? 1 : -1) * (0.03 + d * 0.012), a: r() * 6.28 });
+      L.bars.push({ cx: (x + 6) * 16 + 8, cy: 8 * 16 + 8, n: 5 + (d > 0.7 ? 1 : 0), sp: (r() < 0.5 ? 1 : -1) * (0.022 + d * 0.01), a: r() * 6.28 });
       return n; },
   };
   // khởi đầu
@@ -689,7 +708,7 @@ function buildLevel(idx) {
   };
   place('chili', 0.32); place('star', 0.6); place('heart', 0.82);
   // càng về sau càng đông quái
-  const extra = Math.round(idx * 1.1);
+  const extra = Math.round(idx * 0.6);
   for (let k = 0, tries = 0; k < extra && tries < 300; tries++) {
     const cx = 24 + Math.floor(r() * (x - 30));
     if (L.g[13][cx] !== 'G' || L.g[12][cx] !== '.' || L.g[11][cx] !== '.' || L.g[13][cx + 1] !== 'G') continue;
@@ -699,16 +718,27 @@ function buildLevel(idx) {
     if (hz) continue;
     b.e(foe(), cx); k++;
   }
+  // đấu trường trùm: cứ 3 màn một lần, ngay trước lâu đài
+  if ((idx + 1) % 3 === 0) {
+    const a0 = x + 5, a1 = a0 + 25;
+    b.ground(x, a1 + 3);
+    for (let yy = 2; yy <= 12; yy++) L.g[yy][a1] = 'S';
+    b.row(a0 + 5, 9, 3, 'S'); b.row(a1 - 8, 9, 3, 'S');
+    L.arena = { x0: a0, x1: a1, boss: (idx + 1) / 3 - 1 }; L.check2 = a0 - 3;
+    x = a1 + 3;
+  }
   // đích: bậc thang + cột cờ + lâu đài (to dần theo màn)
   b.ground(x, x + 60); b.stairs(x + 3, 8); for (let k = 0; k < 8; k++) b.t(x + 11, 12 - k, 'S');
   L.flagX = x + 19; L.g[12][L.flagX] = 'S';
-  L.castleW = 3 + Math.round(idx * 0.6); L.castleX = L.flagX + 4;
+  L.castleW = 3 + Math.round(Math.round(idx * 9 / 14) * 0.6); L.castleX = L.flagX + 4;
   L.w = L.castleX + L.castleW + 9;
   for (const row of L.g) row.length = L.w;
   if (th.ceil) for (let cx = 0; cx < L.flagX - 18; cx++) { L.g[0][cx] = 'S'; L.g[1][cx] = 'S'; }
   if (th.deco) for (let cx = 2; cx < L.flagX - 18; cx++)
-    if (L.g[13][cx] === 'G' && L.g[12][cx] === '.' && L.g[13][cx + 1] === 'G' && L.g[12][cx + 1] === '.' && hsh(cx + idx * 31) < 0.12) { L.deco.push(cx); cx += 3; }
-  L.time = 300 + Math.round(def.body / 2);
+    if (L.g[13][cx] === 'G' && L.g[12][cx] === '.' && L.g[13][cx + 1] === 'G' && L.g[12][cx + 1] === '.' && hsh(cx + idx * 31) < 0.12 && !(L.arena && cx >= L.arena.x0 - 1 && cx <= L.arena.x1)) { L.deco.push(cx); cx += 3; }
+  // không đặt quái đi bộ sát mép vực (nhảy né quái dễ rơi xuống vực)
+  L.ents = L.ents.filter(e => ['bee', 'bat', 'mage'].includes(e.type) || e.ty !== 12 || ([-2, -1, 0, 1, 2].every(dx => L.g[13][e.tx + dx] === 'G') && [-4, -3, -2, -1, 0, 1, 2, 3, 4].every(dx => L.g[12][e.tx + dx] !== 'Z') && !L.bars.some(q => Math.abs(q.cx / 16 - e.tx) < 9)));
+  L.time = 300 + Math.round(def.body / 2) + (L.arena ? 90 : 0);
   return L;
 }
 
@@ -717,26 +747,26 @@ function buildLevel(idx) {
    ===================================================================== */
 const G = { state: 'title', level: 0, score: 0, coins: 0, lives: 3, time: 300, timer: 0, tsub: 0,
   cp: false, power: 0, best: 0, unlocked: 1, cleared: 0, muted: false, paused: false, frame: 0, wind: 0,
-  hp: 100, flash: 0, gear: { hat: 0, armor: 0, boots: 0 } };
-function maxHP() { return 100 + GEARHP[0][G.gear.hat] + GEARHP[1][G.gear.armor] + GEARHP[2][G.gear.boots]; }
+  hp: 100, flash: 0 };
+function maxHP() { return 100; }
 try {
   G.best = +localStorage.getItem('bunmiu_best') || 0; G.muted = localStorage.getItem('bunmiu_muted') === '1';
   G.unlocked = Math.max(1, +localStorage.getItem('bunmiu_unlocked') || 1);
   G.cleared = +localStorage.getItem('bunmiu_cleared') || 0;
-  const gg = JSON.parse(localStorage.getItem('bunmiu_gear') || 'null'); if (gg && typeof gg === 'object') Object.assign(G.gear, gg);
   LANG = localStorage.getItem('bunmiu_lang') || ((navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en');
 } catch (e) {}
 function save() {
   if (G.score > G.best) G.best = G.score;
-  try { for (const [k, v] of [['best', G.best], ['unlocked', G.unlocked], ['cleared', G.cleared], ['lang', LANG], ['muted', G.muted ? '1' : '0'], ['gear', JSON.stringify(G.gear)]]) localStorage.setItem('bunmiu_' + k, v); } catch (e) {}
+  try { for (const [k, v] of [['best', G.best], ['unlocked', G.unlocked], ['cleared', G.cleared], ['lang', LANG], ['muted', G.muted ? '1' : '0']]) localStorage.setItem('bunmiu_' + k, v); } catch (e) {}
 }
-const princesSaved = () => Math.min(3, Math.floor(G.cleared / 3));
+const princesSaved = () => Math.min(5, Math.floor(G.cleared / 3));
 
 let LV = null, hero = null, enemies = [], items = [], fireballs = [], plats = [], bars = [], cannons = [];
 let bumps = [], parts = [], pops = [], coinpops = [], fw = [], leaves = [], shots = [];
 const ESIZE = { bee: [14, 12], bat: [14, 10], frog: [14, 12], spitter: [14, 14], mage: [14, 16], golem: [18, 22] };
 const EHP = { beetle: 2, mage: 3, golem: 3 };
 const DMG = { slime: 34, frog: 34, bee: 34, bat: 34, spitter: 34, beetle: 50, ball: 50, mage: 50, golem: 100 };
+let boss = null, shake = 0;
 let camX = 0, flagY = 0, flagPhase = 0, springFx = null, isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 let buttons = [];
 
@@ -746,13 +776,15 @@ function solidAt(tx, ty) { if (tx < 0 || tx >= LV.w) return true; if (ty < 0 || 
 function spawnY(tx, h) { for (let ty = 2; ty < ROWS; ty++) if (solidAt(tx, ty) || solidAt(tx + 1, ty)) return ty * 16 - h; return 12 * 16 - h; }
 
 const HS = 19, HB = 28;
+function mkEnemy(type, tx, ty) {
+  const [w, h] = ESIZE[type] || [14, 13], hp = EHP[type] || 1;
+  return { type, x: tx * 16 + 1, y: (ty + 1) * 16 - h, by: (ty + 1) * 16 - h, w, h, vx: 0, vy: 0, dir: -1, hp, maxhp: hp,
+    active: false, dead: false, deadT: 0, onGround: false, ph: tx, hopT: 40 + (tx * 7) % 50, st: (tx * 29) % 120, hurtT: 0 };
+}
 function loadLevel() {
   LV = buildLevel(G.level);
-  enemies = LV.ents.map(d => {
-    const [w, h] = ESIZE[d.type] || [14, 13], hp = EHP[d.type] || 1;
-    return { type: d.type, x: d.tx * 16 + 1, y: (d.ty + 1) * 16 - h, by: (d.ty + 1) * 16 - h, w, h, vx: 0, vy: 0, dir: -1, hp, maxhp: hp,
-      active: false, dead: false, deadT: 0, onGround: false, ph: d.tx, hopT: 40 + (d.tx * 7) % 50, st: (d.tx * 29) % 120, hurtT: 0 };
-  });
+  enemies = LV.ents.map(d => mkEnemy(d.type, d.tx, d.ty));
+  boss = null; shake = 0;
   plats = LV.plats.map(p => ({ ...p, x: p.x0 !== undefined ? p.x0 : p.x, dir: 1, dx: 0, dy: 0, t: 0, vy: 0, trig: false }));
   bars = LV.bars.map(b => ({ ...b }));
   cannons = [];
@@ -761,7 +793,7 @@ function loadLevel() {
   G.hp = maxHP(); G.flash = 0;
   hero = { x: 0, y: 0, w: 12, h: G.power ? HB : HS, vx: 0, vy: 0, face: 1, onGround: false, inv: 0, star: 0, anim: 0,
     coyote: 0, jbuf: 0, combo: 0, hidden: false, isHero: true, shootT: 0, plat: null, boost: false };
-  const sx = G.cp ? LV.checkX : 3;
+  const sx = G.cp === 2 && LV.check2 ? LV.check2 : G.cp ? LV.checkX : 3;
   hero.x = sx * 16 + 2; hero.y = spawnY(sx, hero.h);
   enemies = enemies.filter(e => Math.abs(e.x - hero.x) > 8 * 16);
   G.time = LV.time; G.tsub = 0; G.wind = 0; flagY = 3 * 16 + 4; flagPhase = 0;
@@ -862,26 +894,7 @@ function hitEnemy(e, dmg, dirx, stomp) {
   e.hp -= dmg;
   if (e.hp > 0) { e.hurtT = 26; if (!stomp && e.type !== 'mage') moveX(Object.assign(e, { vx: dirx * 4 })); e.vx = 0; sfx('hit'); return false; }
   if (stomp && e.type === 'slime') { e.dead = true; e.flat = true; e.deadT = 0; } else killEnemy(e, dirx);
-  dropLoot(e); return true;
-}
-function dropLoot(e) {
-  if (e.type === 'ball') return;
-  const strong = e.type === 'mage' || e.type === 'golem';
-  if (Math.random() > (strong ? 1 : e.type === 'beetle' || e.type === 'spitter' ? 0.55 : 0.35)) return;
-  const r = Math.random(), gearP = strong ? 0.6 : 0.15;
-  let it;
-  if (r < gearP) {
-    const lv = G.level, tr = Math.random();
-    it = { type: 'gear', slot: Math.random() * 3 | 0, tier: lv < 3 ? 1 : lv < 6 ? (tr < 0.55 ? 2 : 1) : (tr < 0.5 ? 3 : 2) };
-  } else it = { type: r < gearP + (1 - gearP) * 0.45 ? 'potion' : 'bag' };
-  items.push(Object.assign(it, { x: e.x + 1, y: e.y - 4, w: 12, h: 12, vx: (Math.random() - 0.5) * 1.6, vy: -3.6, rise: 0, life: 660, loot: true }));
-}
-function equipGear(it) {
-  const key = ['hat', 'armor', 'boots'][it.slot], cur = G.gear[key];
-  if (it.tier > cur) {
-    const before = maxHP(); G.gear[key] = it.tier; G.hp += maxHP() - before; save(); sfx('equip');
-    pops.push({ x: hero.x - 30, y: hero.y - 16, text: TXT[LANG].slots[it.slot] + ' ' + TXT[LANG].tiers[it.tier] + ' +' + GEARHP[it.slot][it.tier] + ' ' + t('hp'), t: 100, col: TIERC[it.tier][0] });
-  } else { addScore(500, it.x, it.y); sfx('coin'); }
+  return true;
 }
 function die() {
   if (G.state !== 'play') return;
@@ -905,6 +918,12 @@ function nextLevel() {
 }
 function updateCamera(snap) {
   const target = hero.x + hero.w / 2 - VW * 0.42;
+  if (LV.arena && LV.bossOn && !LV.bossDone) {          // khoá camera giữa đấu trường trùm
+    const ax = LV.arena.x0 * 16, aw = (LV.arena.x1 - LV.arena.x0 + 1) * 16;
+    const tc = aw <= VW ? ax + aw / 2 - VW / 2 : clamp(target, ax, ax + aw - VW);
+    camX = snap ? tc : camX + (tc - camX) * 0.12;
+    return;
+  }
   camX = snap ? target : camX + (target - camX) * 0.2;
   camX = clamp(camX, 0, Math.max(0, LV.w * 16 - VW));
 }
@@ -920,8 +939,9 @@ function updatePlats() {
   for (const p of plats) {
     p.dx = 0; p.dy = 0;
     if (p.type === 'mover') {
+      if (p.wait > 0) { p.wait--; continue; }        // dừng một chút ở mỗi đầu cho dễ bước lên/xuống
       let nx = p.x + p.dir * p.sp;
-      if (nx >= p.x1) { nx = p.x1; p.dir = -1; } if (nx <= p.x0) { nx = p.x0; p.dir = 1; }
+      if (nx >= p.x1) { nx = p.x1; p.dir = -1; p.wait = 45; } if (nx <= p.x0) { nx = p.x0; p.dir = 1; p.wait = 45; }
       p.dx = nx - p.x; p.x = nx;
     } else if (p.trig) {
       p.t++;
@@ -946,9 +966,11 @@ function updateHero() {
   h.vx = clamp(h.vx, -MAXV, MAXV);
   h.coyote = h.onGround ? 7 : h.coyote - 1;
   h.jbuf = inp.jumpPressed ? 8 : h.jbuf - 1;
-  if (h.jbuf > 0 && h.coyote > 0) { h.vy = JUMPV - Math.abs(h.vx) * 0.25; h.jbuf = 0; h.coyote = 0; h.onGround = false; h.plat = null; h.boost = false; sfx('jump'); }
-  if (h.vy < -2.5 && !inp.jump && !h.boost) h.vy = -2.5;      // thả nút sớm = nhảy thấp
-  h.vy = Math.min(h.vy + ((inp.jump || h.boost) && h.vy < 0 ? 0.26 : 0.55) * gm, LV.def.lowgrav ? 5 : 7);
+  if (h.jbuf > 0 && h.coyote > 0) { h.vy = JUMPV - Math.abs(h.vx) * 0.25; h.jbuf = 0; h.coyote = 0; h.onGround = false; h.plat = null; h.boost = false; h.jumpT = 0; sfx('jump'); }
+  h.jumpT = (h.jumpT || 0) + 1;
+  // thả nút sớm = nhảy thấp, nhưng luôn bay tối thiểu 8 khung hình (bấm thật nhanh vẫn nhảy được ~3 ô)
+  if (h.vy < -3 && !inp.jump && !h.boost && h.jumpT > 8) h.vy = -3;
+  h.vy = Math.min(h.vy + ((inp.jump || h.boost || h.jumpT <= 8) && h.vy < 0 ? 0.26 : 0.55) * gm, LV.def.lowgrav ? 5 : 7);
   if (h.vy >= 0) h.boost = false;
   if (inp.firePressed) shoot();
   if (h.shootT > 0) h.shootT--;
@@ -980,7 +1002,8 @@ function updateHero() {
     else if (c === 'Z' && h.y + h.h > ty * 16 + 7) hurtHero(50);
   }
   if (h.y > GH + 20) die();
-  if (!G.cp && h.x > LV.checkX * 16) { G.cp = true; sfx('appear'); pops.push({ x: LV.checkX * 16 - 10, y: spawnY(LV.checkX, 40), text: t('checkpoint'), t: 70 }); }
+  if (LV.check2 && G.cp !== 2 && h.x > LV.check2 * 16) { G.cp = 2; sfx('appear'); pops.push({ x: LV.check2 * 16 - 30, y: spawnY(LV.check2, 40), text: t('checkpoint2'), t: 80 }); }
+  if (!G.cp && h.x > LV.checkX * 16) { G.cp = 1; sfx('appear'); pops.push({ x: LV.checkX * 16 - 10, y: spawnY(LV.checkX, 40), text: t('checkpoint'), t: 70 }); }
   if (h.x + h.w >= LV.flagX * 16 - 1 && G.state === 'play') {
     G.state = 'flag'; flagPhase = 0; stopMusic(); sfx('flag');
     const pts = h.y < 70 ? 5000 : h.y < 100 ? 2000 : h.y < 130 ? 800 : h.y < 165 ? 400 : 100;
@@ -993,7 +1016,7 @@ function updateEnemies() {
   for (const c of cannons) {
     if (Math.abs(c.x - camX - VW / 2) > VW) continue;
     const dx = hero.x - c.x;
-    if (++c.t > 200 - G.level * 4 && Math.abs(dx) > 40 && Math.abs(dx) < 300) {
+    if (++c.t > 200 - G.level * 2.5 && Math.abs(dx) > 40 && Math.abs(dx) < 300) {
       c.t = 0; const dir = Math.sign(dx);
       enemies.push({ type: 'ball', x: c.x + (dir > 0 ? 14 : -12), y: c.y + 2, w: 14, h: 12, vx: dir * 1.5, vy: 0, dir, active: true, dead: false, deadT: 0 });
       sfx('cannon'); for (let i = 0; i < 5; i++) parts.push({ x: c.x + 8 + dir * 8, y: c.y + 7, vx: dir * Math.random() * 2, vy: -Math.random(), t: 18, c: 3 });
@@ -1003,7 +1026,7 @@ function updateEnemies() {
     if (!e.active) { if (e.x < camX + VW + 24) e.active = true; else continue; }
     if (e.dead) { e.deadT++; if (e.knock) { e.vy += 0.3; e.y += e.vy; e.x += e.vx; } continue; }
     if (e.hurtT > 0) e.hurtT--;
-    const onScr = e.x > camX - 8 && e.x < camX + VW + 8, lvS = G.level;
+    const onScr = e.x > camX - 8 && e.x < camX + VW + 8, lvS = G.level * 9 / 14;
     if (e.type === 'spitter') {
       e.vy = Math.min(e.vy + 0.5, 7); moveY(e); if (e.mouth > 0) e.mouth--;
       const dist = Math.abs(hero.x - e.x);
@@ -1027,7 +1050,7 @@ function updateEnemies() {
     if (e.type === 'bee' || e.type === 'bat') {
       e.ph += e.type === 'bat' ? 0.07 : 0.05; e.x -= e.type === 'bat' ? 0.6 : 0.45;
       e.y = e.by + Math.sin(e.ph) * (e.type === 'bat' ? 30 : 22); e.dir = -1;
-      if (e.type === 'bee' && lvS >= 3 && onScr && ++e.st > 230 - lvS * 8 && hero.y > e.y + 8 && Math.abs(hero.x - e.x) < 170) {
+      if (e.type === 'bee' && G.level >= 3 && onScr && ++e.st > 230 - lvS * 8 && hero.y > e.y + 8 && Math.abs(hero.x - e.x) < 170) {
         e.st = 0; const dx = hero.x + 6 - e.x - 7, dy = hero.y + hero.h / 2 - e.y - 6, dl = Math.hypot(dx, dy) || 1, sp = 1.6 + lvS * 0.05;
         shots.push({ type: 'sting', x: e.x + 4, y: e.y + 8, w: 6, h: 6, vx: dx / dl * sp, vy: dy / dl * sp, g: 0, dmg: 34, t: 0 }); sfx('spit');
       }
@@ -1075,7 +1098,7 @@ function updateEnemies() {
     if (Math.abs(b.cx - camX - VW / 2) > VW) continue;
     for (let i = 0; i < b.n; i++) {
       const bx = b.cx + Math.cos(b.a) * i * 8, by = b.cy + Math.sin(b.a) * i * 8;
-      if (bx > h.x - 3 && bx < h.x + h.w + 3 && by > h.y - 3 && by < h.y + h.h + 3) { hurtHero(100); break; }
+      if (bx > h.x - 3 && bx < h.x + h.w + 3 && by > h.y - 3 && by < h.y + h.h + 3) { hurtHero(50); break; }
     }
   }
   enemies = enemies.filter(e => !e.gone && !(e.flat && e.deadT > 30) && !(e.knock && e.y > GH + 40));
@@ -1097,6 +1120,7 @@ function updateFireballs() {
     if (f.t > 150 || f.y > GH || f.x < camX - 20 || f.x > camX + VW + 20) f.gone = true;
     for (const e of enemies) if (!f.gone && e.active && !e.dead && overlap(f, e)) { const k = hitEnemy(e, 1, Math.sign(f.vx)); f.gone = true; addScore(k ? 200 : 50, e.x, e.y); if (k) sfx('kick'); }
     for (const sh of shots) if (!f.gone && overlap(f, sh)) { sh.gone = true; f.gone = true; addScore(50, sh.x, sh.y); }
+    if (boss && !boss.dying && !f.gone && overlap(f, boss)) { f.gone = true; if (boss.inv <= 0 && boss.intro <= 0) damageBoss(30); }
     if (f.gone) for (let i = 0; i < 4; i++) parts.push({ x: f.x + 3, y: f.y + 3, vx: (Math.random() - 0.5) * 2, vy: -Math.random() * 2, t: 14, c: 2 });
   }
   fireballs = fireballs.filter(f => !f.gone);
@@ -1108,16 +1132,12 @@ function updateItems() {
     if (moveX(it)) it.vx = -it.vx;
     moveY(it);
     if (it.type === 'star' && it.onGround) it.vy = -5;
-    if (it.loot) { if (it.onGround) it.vx *= 0.85; if (--it.life <= 0) it.gone = true; }
     if (it.y > GH + 20) it.gone = true;
     if (overlap(hero, it)) {
       it.gone = true;
       if (it.type === 'apple') { if (G.power === 0) setPower(1); addScore(1000, it.x, it.y); sfx('power'); }
       else if (it.type === 'chili') { setPower(2); addScore(1000, it.x, it.y); sfx('power'); }
       else if (it.type === 'star') { hero.star = 600; addScore(1000, it.x, it.y); sfx('power'); }
-      else if (it.type === 'potion') { G.hp = Math.min(maxHP(), G.hp + 30); sfx('heal'); pops.push({ x: it.x - 8, y: it.y - 6, text: '+30 ' + t('hp'), t: 60, col: '#6aff7a' }); }
-      else if (it.type === 'bag') { for (let i = 0; i < 3; i++) addCoin(); addScore(300, it.x, it.y); }
-      else if (it.type === 'gear') equipGear(it);
       else { G.lives++; sfx('up'); pops.push({ x: it.x, y: it.y, text: t('oneup'), t: 60 }); }
     }
   }
@@ -1157,10 +1177,155 @@ function updateWind() {
 function updatePlay() {
   updatePlats(); updateWind(); updateHero();
   if (G.state !== 'play') return;
-  updateFireballs(); updateEnemies(); updateShots(); updateItems(); updateCamera();
+  if (LV.arena && !LV.bossOn && hero.x > (LV.arena.x0 + 2) * 16) startBoss();
+  updateFireballs(); updateEnemies(); updateBoss(); updateShots(); updateItems(); updateCamera();
   if (++G.tsub >= 50) { G.tsub = 0; G.time--; if (G.time <= 0) { G.time = 0; die(); } }
 }
-const isRescueLevel = lv => (lv + 1) % 3 === 0 && lv < 9;
+const isRescueLevel = lv => (lv + 1) % 3 === 0;
+/* ---------- TRÙM ---------- */
+const BOSSDEF = [
+  { kind: 'slime', w: 40, h: 30, hp: 6, dmg: 34 }, { kind: 'mage', w: 26, h: 32, hp: 6, dmg: 34 }, { kind: 'golem', w: 34, h: 40, hp: 7, dmg: 50 },
+  { kind: 'bee', w: 32, h: 26, hp: 7, dmg: 50 }, { kind: 'dragon', w: 42, h: 34, hp: 10, dmg: 50 },
+];
+function startBoss() {
+  const A = LV.arena, d = BOSSDEF[A.boss];
+  for (let yy = 2; yy <= 12; yy++) LV.g[yy][A.x0] = 'S';
+  boss = { ...d, maxhp: d.hp, x: (A.x1 - 3) * 16 - d.w, y: 208 - d.h, vx: 0, vy: 0, t: 0, phase: 0, inv: 0, onGround: true, dying: 0, cnt: 0, intro: 100, dir: -1 };
+  if (d.kind === 'mage' || d.kind === 'bee') boss.y = 64;
+  LV.bossOn = true; enemies = enemies.filter(e => e.x < A.x0 * 16); shots = [];
+  stopMusic(); startMusic(); sfx('bossroar'); shake = 24;
+}
+function damageBoss(inv) {
+  const B = boss; B.hp--; B.inv = inv; sfx('bosshit'); shake = 8;
+  if (B.kind === 'dragon' && B.hp > 0 && B.onGround) { const A = LV.arena, mid = (A.x0 + A.x1) * 8; B.vy = -7; B.vx = B.x + B.w / 2 < mid ? 2.4 : -2.4; B.onGround = false; B.t = 40; }
+  pops.push({ x: B.x + B.w / 2 - 8, y: B.y - 8, text: '-1', t: 40, col: '#ffd23f' });
+  if (B.hp <= 0) { B.hp = 0; B.dying = 1; stopMusic(); sfx('bossroar'); }
+}
+function bossShot(type, x, y, vx, vy, g) { shots.push({ type, x, y, w: type === 'rock' ? 10 : 8, h: type === 'rock' ? 10 : 8, vx, vy, g: g || 0, dmg: 34, t: 0 }); }
+function aim(B, sp, spread) {
+  const dx = hero.x + 6 - (B.x + B.w / 2), dy = hero.y + hero.h / 2 - (B.y + B.h / 2), a = Math.atan2(dy, dx) + (spread || 0);
+  return [Math.cos(a) * sp, Math.sin(a) * sp];
+}
+function landBoss(B) {
+  if (B.y >= 208 - B.h) { B.y = 208 - B.h; B.vy = 0; B.onGround = true; return true; }
+  B.onGround = false; return false;
+}
+function updateBoss() {
+  const B = boss; if (!B) return;
+  const A = LV.arena, h = hero, L0 = (A.x0 + 1) * 16, R0 = A.x1 * 16, pz = G.level / 14;
+  if (B.dying) {
+    B.dying++;
+    if (B.dying % 7 === 0) { sfx('boom'); for (let i = 0; i < 6; i++) parts.push({ x: B.x + Math.random() * B.w, y: B.y + Math.random() * B.h, vx: (Math.random() - 0.5) * 4, vy: -Math.random() * 4, t: 30, c: 2 }); }
+    if (B.dying > 110) {
+      boss = null; LV.bossDone = true; addScore(5000, A.x1 * 16 - 120, 120);
+      pops.push({ x: (A.x0 + A.x1) * 8 - 40, y: 90, text: t('bossDown'), t: 120, col: '#ffd23f' });
+      for (let yy = 2; yy <= 12; yy++) { LV.g[yy][A.x1] = '.'; parts.push({ x: A.x1 * 16 + 5, y: yy * 16 + 5, vx: 1 + Math.random() * 2, vy: -2 - Math.random() * 3, t: 60, c: 1 }); }
+      for (let i = 0; i < 3; i++) launchFirework(camX + 60 + Math.random() * (VW - 120));
+      cheer(); startMusic();
+    }
+    return;
+  }
+  if (B.intro > 0) { B.intro--; return; }
+  if (B.inv > 0) B.inv--;
+  B.t++;
+  B.dir = h.x + 6 < B.x + B.w / 2 ? -1 : 1;
+  if (B.kind === 'slime') {
+    if (B.onGround) {
+      if (B.t > 75 - pz * 20) {
+        B.vy = -6 - Math.random() * 1.5; B.vx = clamp((h.x - B.x - B.w / 2 + 6) / 45, -2.2, 2.2); B.onGround = false; B.t = 0; B.cnt++;
+        if (B.cnt % 4 === 0) { const e = mkEnemy('slime', 0, 12); e.x = B.x + B.w / 2 - 7; e.y = B.y + 8; e.dir = B.dir; e.active = true; enemies.push(e); }
+      }
+    } else {
+      B.vy += 0.3; B.x += B.vx; B.y += B.vy;
+      if (landBoss(B)) { B.vx = 0; B.t = 0; shake = 10; sfx('stomp'); for (let i = 0; i < 6; i++) parts.push({ x: B.x + Math.random() * B.w, y: 206, vx: (Math.random() - 0.5) * 3, vy: -Math.random() * 2, t: 20, c: 3 }); }
+    }
+  } else if (B.kind === 'mage') {
+    if (B.phase === 0) {
+      const tx = h.x < (A.x0 + A.x1) * 8 ? R0 - 60 : L0 + 30;
+      B.x += clamp(tx - B.x, -0.8, 0.8); B.y += (56 + Math.sin(B.t * 0.05) * 12 - B.y) * 0.08;
+      if (B.t % 110 === 0) { for (const sp of [-0.3, 0, 0.3]) { const [vx, vy] = aim(B, 1.25 + pz * 0.4, sp); bossShot('orb', B.x + B.w / 2 - 4, B.y + B.h / 2, vx, vy); } sfx('magic'); B.cnt++; }
+      if (B.cnt >= 2) { B.phase = 1; B.cnt = 0; B.t = 0; }
+    } else if (B.phase === 1) {
+      B.y = Math.min(B.y + 2, 208 - B.h);
+      if (B.y >= 208 - B.h && ++B.cnt > 180) { B.phase = 2; B.cnt = 0; }
+    } else { B.y -= 1.5; if (B.y <= 60) { B.phase = 0; B.t = 0; B.cnt = 0; } }
+  } else if (B.kind === 'golem') {
+    if (B.phase === 0) {
+      B.x += B.dir * (0.5 + pz * 0.2);
+      if (B.t > 110) {
+        B.t = 0; B.cnt++;
+        if (B.cnt % 2) { const dx = h.x - (B.x + B.w / 2); bossShot('rock', B.x + B.w / 2 - 5, B.y + 4, clamp(dx / 55, -3, 3), -5, 0.17); sfx('spit'); }
+        else { B.phase = 1; B.cdir = B.dir; }
+      }
+    } else if (B.phase === 1) { if (B.t > 35) { B.phase = 2; B.t = 0; } }
+    else if (B.phase === 2) {
+      B.x += B.cdir * 2.8;
+      if (B.x <= L0 + 1 || B.x + B.w >= R0 - 1) { B.phase = 3; B.t = 0; shake = 14; sfx('break'); }
+    } else if (B.t > 120) { B.phase = 0; B.t = 0; }
+  } else if (B.kind === 'bee') {
+    if (B.phase === 0) {
+      const mid = (L0 + R0) / 2 - B.w / 2;
+      B.x += (mid + Math.sin(B.t * 0.02) * ((R0 - L0) / 2 - 40) - B.x) * 0.05; B.y += (52 + Math.sin(B.t * 0.08) * 14 - B.y) * 0.1;
+      if (B.t % Math.round(90 - pz * 20) === 0) { for (const sp of [-0.3, 0, 0.3]) { const [vx, vy] = aim(B, 1.7 + pz * 0.4, sp); bossShot('sting', B.x + B.w / 2 - 3, B.y + B.h, vx, vy); } sfx('spit'); B.cnt++; }
+      if (B.cnt >= 3) { B.phase = 1; B.cnt = 0; B.tx = h.x - B.w / 2 + 6; }
+    } else if (B.phase === 1) {
+      B.x += clamp(B.tx - B.x, -3, 3); B.y += 3.5;
+      if (landBoss(B)) { B.phase = 2; B.t = 0; shake = 10; sfx('stomp'); }
+    } else if (B.phase === 2) { if (B.t > 130) B.phase = 3; }
+    else { B.y -= 1.6; if (B.y <= 52) { B.phase = 0; B.t = 0; } }
+  } else if (B.kind === 'dragon') {
+    if (B.onGround) {
+      const tx = h.x < (A.x0 + A.x1) * 8 ? R0 - 70 : L0 + 30;
+      B.x += clamp(tx - B.x, -0.7, 0.7);
+      if (B.t > 80) {
+        B.t = 0; B.cnt++;
+        if (B.cnt % 3 === 0) { B.vy = -6.5; B.vx = clamp((h.x - B.x - B.w / 2) / 40, -2, 2); B.onGround = false; }
+        else {
+          const mx = B.dir > 0 ? B.x + B.w : B.x - 8, my = B.y + 8;
+          bossShot('flame', mx, my, B.dir * 2.2, 0); bossShot('flame', mx, my, B.dir * 2, -2.2, 0.09); bossShot('flame', mx, my, B.dir * 1.6, -3.6, 0.1);
+          sfx('fire'); sfx('cannon');
+        }
+      }
+    } else { B.vy += 0.3; B.x += B.vx; B.y += B.vy; if (landBoss(B)) { B.vx = 0; shake = 12; sfx('stomp'); } }
+  }
+  B.x = clamp(B.x, L0, R0 - B.w);
+  // va chạm với Bunmiu: nhảy lên đầu để đánh trùm
+  if (overlap(h, B) && G.state === 'play') {
+    const fromAbove = h.vy > 0 && h.y + h.h - h.vy <= B.y + 12;
+    if (fromAbove || h.star > 0) {
+      if (B.inv <= 0) damageBoss(55);
+      if (fromAbove) { h.vy = -6.6; h.boost = true; h.y = B.y - h.h; }
+    } else if (B.inv < 40) hurtHero(B.dmg);
+  }
+}
+const bossVulnerable = B => (B.kind === 'mage' && B.phase === 1 && B.y >= 208 - B.h - 1) || (B.kind === 'golem' && B.phase === 3) || (B.kind === 'bee' && B.phase === 2);
+function drawBoss(cx) {
+  const B = boss; if (!B) return;
+  if ((B.inv > 0 && G.frame % 4 < 2) || (B.dying && G.frame % 6 < 3)) ctx.globalAlpha = 0.4;
+  const f = Math.floor(G.frame / 12) % 2, di = B.dir > 0 ? 0 : 1;
+  let img, sc;
+  if (B.kind === 'slime') { img = SLIME[B.onGround && B.t % 30 > 15 ? 1 : 0]; sc = 2.6; }
+  else if (B.kind === 'mage') { img = MAGE[f][di]; sc = 1.9; }
+  else if (B.kind === 'golem') { img = GOLEM[B.phase === 2 ? Math.floor(G.frame / 5) % 2 : f][di]; sc = 1.85; }
+  else if (B.kind === 'bee') { img = B.dir > 0 ? flippedCache(BEE[Math.floor(G.frame / 4) % 2]) : BEE[Math.floor(G.frame / 4) % 2]; sc = 2.1; }
+  else { img = DRAGON[B.onGround ? f : 1][di]; sc = 1.2; }
+  const w = img.width * sc, hh = img.height * sc;
+  let x = B.x + B.w / 2 - w / 2 - cx, y = B.y + B.h - hh + sc;
+  if (B.kind === 'golem' && B.phase === 1) x += (G.frame % 4 < 2 ? 1 : -1);
+  const X = px(x), Y = px(y); ctx.drawImage(img, X, Y, px(x + w) - X, px(y + hh) - Y);
+  if (B.kind === 'slime' || B.kind === 'bee') { const cw = 12 * sc * 0.6; ctx.drawImage(CROWN, px(B.x + B.w / 2 - cw / 2 - cx), px(y - 4), px(cw), px(7 * sc * 0.6)); }
+  ctx.globalAlpha = 1;
+  if (bossVulnerable(B)) for (let i = 0; i < 3; i++) { const a = G.frame * 0.12 + i * 2.1; text('★', B.x + B.w / 2 + Math.cos(a) * 14 - cx, B.y - 6 + Math.sin(a) * 4, 7, '#ffe040'); }
+}
+const FLIPC = new Map();
+function flippedCache(img) { if (!FLIPC.has(img)) FLIPC.set(img, flipped(img)); return FLIPC.get(img); }
+function drawBossHUD() {
+  const B = boss; if (!B) return;
+  const C = VW / 2, w = 150;
+  text(TXT[LANG].bosses[LV.arena.boss], C, 36, 7.5, '#ffd0d0');
+  rect(C - w / 2 - 1, 42, w + 2, 8, OUT); rect(C - w / 2, 43, w, 6, '#3a0a0a'); rect(C - w / 2, 43, w * B.hp / B.maxhp, 6, '#ff3b3b'); rect(C - w / 2, 43, w * B.hp / B.maxhp, 2, 'rgba(255,255,255,0.4)');
+  if (B.intro > 0) { text('⚠ ' + t('bossWarn') + ' ⚠', C, 90, 16, G.frame % 20 < 10 ? '#ff4040' : '#ffd23f'); text(TXT[LANG].bosses[LV.arena.boss], C, 112, 12, '#fff'); }
+}
 function doorX() { return (LV.castleX + LV.castleW / 2) * 16 - 6; }
 function updateFlag() {
   const h = hero;
@@ -1200,6 +1365,7 @@ function update() {
   }
   if (!(G.state === 'play' && G.paused)) updateFx();
   if (G.flash > 0) G.flash--;
+  if (shake > 0) shake--;
   inp.jumpPressed = false; inp.firePressed = false;
 }
 
@@ -1235,8 +1401,8 @@ function drawBackground(themeKey, cx) {
     const mp = cx * 0.2;
     for (let i = Math.floor(mp / 200) - 1; i < (mp + VW) / 200 + 2; i++) {
       const x = i * 200 - mp + hsh(i) * 60, hgt = 90 + hsh(i + 4) * 60;
-      poly([x - 110, 215, x, 215 - hgt, x + 110, 215], '#8aa0c8');
-      poly([x - 30, 215 - hgt + 28, x, 215 - hgt, x + 30, 215 - hgt + 28], '#ffffff');
+      poly([x - 110, 215, x, 215 - hgt, x + 110, 215], th.mountains[0]);
+      poly([x - 30, 215 - hgt + 28, x, 215 - hgt, x + 30, 215 - hgt + 28], th.mountains[1]);
     }
   }
   if (th.pyramids) {
@@ -1257,17 +1423,21 @@ function drawBackground(themeKey, cx) {
     for (let i = Math.floor(hp / 150) - 1; i < (hp + VW) / 150 + 2; i++)
       hill(i * 150 + hsh(i + 5) * 60 - hp, (th.bigHills ? 55 : 35) + hsh(i + 3) * 40, th.hill, th.hillD, !th.dark);
   }
+  if (th.vines) for (let i = Math.floor(cx * 0.7 / 70) - 1; i < (cx * 0.7 + VW) / 70 + 1; i++) {
+    const x = i * 70 - cx * 0.7 + hsh(i) * 40, len = 30 + hsh(i + 9) * 70;
+    rect(x, 0, 2, len, '#1a6a20'); for (let yy = 8; yy < len; yy += 12) rect(x + (yy % 24 ? 2 : -4), yy, 4, 3, '#3ab040');
+  }
   if (themeKey === 'castle') {
     const wp = cx * 0.4; ctx.fillStyle = 'rgba(0,0,0,0.25)';
     for (let y = 40; y < 210; y += 12) for (let x = -((wp + (y / 12 % 2) * 12) % 24); x < VW; x += 24) ctx.fillRect(px(x), px(y), px(22), px(10));
   }
   if (th.snowfall) for (let i = 0; i < 50; i++) {
     const x = ((hsh(i) * 700 + G.frame * (0.3 + hsh(i + 1) * 0.4) - cx * 0.3) % 700 + 700) % 700, y = ((hsh(i + 50) * 260 + G.frame * (0.5 + hsh(i + 2) * 0.5)) % 260);
-    if (x < VW) rect(x, y, 2, 2, 'rgba(255,255,255,0.85)');
+    if (x < VW) rect(x, y, 2, 2, th.snowfall);
   }
 }
 function drawCastle(cx) {
-  const lv = G.level, x0 = LV.castleX * 16 - cx, W = LV.castleW * 16;
+  const lv = Math.round(G.level * 9 / 14), x0 = LV.castleX * 16 - cx, W = LV.castleW * 16;
   if (x0 > VW + 40 || x0 + W < -40) return;
   const base = 208, wallH = 26 + lv * 5, tw = 12 + lv, th = wallH + 18 + lv * 2;
   const stone = '#c8b8a8', stoneD = '#8a7a6a', stoneL = '#f0e8d8';
@@ -1324,10 +1494,12 @@ function drawTiles(cx) {
   }
 }
 function drawGoal(cx) {
-  const ckx = LV.checkX * 16 + 6 - cx, cky = spawnY(LV.checkX, 0);
-  if (ckx > -20 && ckx < VW + 20) {
+  for (const [cpx, on] of [[LV.checkX, !!G.cp], [LV.check2, G.cp === 2]]) {
+    if (!cpx) continue;
+    const ckx = cpx * 16 + 6 - cx, cky = spawnY(cpx, 0);
+    if (ckx < -20 || ckx > VW + 20) continue;
     rect(ckx - 1, cky - 27, 4, 27, OUT); rect(ckx, cky - 26, 2, 26, '#eee');
-    rect(ckx + 2, cky - 27, 12, 9, OUT); rect(ckx + 2, cky - 26, 11, 7, G.cp ? '#ff3b6b' : '#999');
+    rect(ckx + 2, cky - 27, 12, 9, OUT); rect(ckx + 2, cky - 26, 11, 7, on ? '#ff3b6b' : '#999');
   }
   const pxl = LV.flagX * 16 + 7 - cx;
   if (pxl > -60 && pxl < VW + 60) {
@@ -1366,13 +1538,11 @@ function drawFlip(img, x, y) {
 }
 function drawEntities(cx, threatsOnly) {
   for (const it of items) {
-    if (it.loot && it.life < 120 && G.frame % 8 < 4) continue;
-    const img = it.type === 'gear' ? GEARICON[it.slot][it.tier] : it.type === 'potion' ? POTION : it.type === 'bag' ? COIN[0] : { apple: APPLE, chili: CHILI, star: STAR, heart: HEART }[it.type];
-    if (it.type === 'gear') { ctx.globalAlpha = 0.35 + Math.sin(G.frame * 0.2) * 0.2; circle(it.x + 7 - cx, it.y + 7, 10, TIERC[it.tier][2]); ctx.globalAlpha = 1; }
+    const img = { apple: APPLE, chili: CHILI, star: STAR, heart: HEART }[it.type];
     spr(img, it.x - cx, it.y);
   }
   for (const sh of shots) {
-    const img = sh.type === 'seed' ? SEED : sh.type === 'orb' ? ORB[Math.floor(G.frame / 4) % 2] : STING;
+    const img = sh.type === 'seed' ? SEED : sh.type === 'orb' ? ORB[Math.floor(G.frame / 4) % 2] : sh.type === 'rock' ? ROCK : sh.type === 'flame' ? FIREB[Math.floor(G.frame / 3) % 4] : STING;
     spr(img, sh.x - cx, sh.y);
   }
   for (const e of enemies) {
@@ -1427,11 +1597,11 @@ function drawDarkness(cx) {
     circle(e.x + e.w / 2 - cx, e.y + e.h / 2, Math.max(e.w, e.h) * 0.9, '#ff5050');
   }
   for (const sh of shots) { ctx.globalAlpha = 0.45; circle(sh.x + sh.w / 2 - cx, sh.y + sh.h / 2, 9, sh.type === 'orb' ? '#e080ff' : '#ffb040'); }
-  for (const it of items) if (it.loot) { ctx.globalAlpha = 0.35; circle(it.x + 7 - cx, it.y + 7, 12, '#fff0a0'); }
+  if (boss) { ctx.globalAlpha = 0.3; circle(boss.x + boss.w / 2 - cx, boss.y + boss.h / 2, boss.w, '#ff5050'); }
   ctx.globalAlpha = 0.85;
   drawEntities(cx, true);
   ctx.globalAlpha = 1;
-  drawHero(cx);
+  drawBoss(cx); drawHero(cx);
 }
 function btnBox(x, y, w, h, fill) {
   ctx.fillStyle = fill || 'rgba(0,0,0,0.35)'; ctx.fillRect(px(x), px(y), px(w), px(h));
@@ -1485,11 +1655,11 @@ function overlay(alpha) { ctx.fillStyle = `rgba(0,0,0,${alpha})`; ctx.fillRect(0
 function langButton(x, y) { addButton(x, y, 46, 18, LANG === 'vi' ? 'VI | en' : 'vi | EN', () => { LANG = LANG === 'vi' ? 'en' : 'vi'; save(); }, { color: '#3a6ad8', size: 8 }); }
 function soundButton(x, y) { btnBox(x, y, 20, 20); text(G.muted ? '🔇' : '🔊', x + 10, y + 10.5, 9, '#fff'); buttons.push({ x, y, w: 20, h: 20, action: toggleMute }); }
 function drawPrinceRow(x, y, n, bounce) {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const saved = i < n;
     const img = PRINCE[i][saved && bounce ? Math.floor(G.frame / 15 + i) % 2 : 0];
     if (!saved) ctx.globalAlpha = 0.3;
-    spr(img, x + i * 22, y - (saved && bounce ? Math.abs(Math.sin(G.frame * 0.08 + i)) * 5 : 0));
+    spr(img, x + i * 20, y - (saved && bounce ? Math.abs(Math.sin(G.frame * 0.08 + i)) * 5 : 0));
     ctx.globalAlpha = 1;
   }
 }
@@ -1515,54 +1685,34 @@ function draw() {
     text(t('title2'), C, 54, 16, '#ff8fc8', 'center', '#7a1a3a');
     text(t('sub'), C, 73, 8, '#fff');
     spr(heroSprite(1, 0, 3, 0), C - 60, 84 + Math.sin(G.frame * 0.08) * 4);
-    drawPrinceRow(C - 20, 86, princesSaved(), true);
+    drawPrinceRow(C - 24, 86, princesSaved(), true);
     addButton(C - 60, 126, 120, 24, t('play'), () => startLevel(Math.min(G.unlocked, LEVELDEFS.length) - 1, true), { size: 12 });
-    addButton(C - 60, 156, 58, 20, t('levels'), () => { G.state = 'select'; }, { color: '#f8a800', size: 8 });
-    addButton(C + 2, 156, 58, 20, t('gear'), () => { G.state = 'gear'; }, { color: '#2eb090', size: 8 });
+    addButton(C - 60, 156, 120, 20, t('levels'), () => { G.state = 'select'; }, { color: '#f8a800', size: 10 });
     text(isTouch ? t('hintT') : t('hintK'), C, 190, 7, '#fff');
     text(t('items'), C, 203, 6.5, '#fff');
-    text(t('loot'), C, 215, 6.5, '#ffe8a0');
+    text(t('bossHint'), C, 215, 6.5, '#ffe8a0');
     if (G.best) text(t('best') + ': ' + G.best, C, 230, 7, '#ffd23f');
     langButton(SAL + 8, 6); soundButton(VW - SAR - 28, 4);
-    return;
-  }
-  if (st === 'gear') {
-    drawTitleBg(); overlay(0.6);
-    text(t('gearTitle'), C, 18, 14, '#ffd23f');
-    const img = heroSprite(1, 0, 0, 0), bx = C - 130;
-    ctx.drawImage(img, px(bx), px(36), px(bx + img.width * 3) - px(bx), px(36 + img.height * 3) - px(36));
-    text(t('maxhp'), bx + 27, 142, 8, '#fff'); text(String(maxHP()), bx + 27, 160, 15, '#4ae05a');
-    const ks = ['hat', 'armor', 'boots'];
-    for (let i = 0; i < 3; i++) {
-      const y = 42 + i * 38, x = C - 50, tier = G.gear[ks[i]];
-      btnBox(x, y, 170, 32, 'rgba(0,0,0,0.45)');
-      if (tier) spr(GEARICON[i][tier], x + 9, y + 9); else text('?', x + 16, y + 16, 10, '#666');
-      text(TXT[LANG].slots[i], x + 34, y + 10, 8.5, '#fff', 'left');
-      text(tier ? TXT[LANG].tiers[tier] + '   +' + GEARHP[i][tier] + ' ' + t('hp') : t('none'), x + 34, y + 23, 7.5, tier ? TIERC[tier][0] : '#999', 'left');
-      for (let k = 1; k <= 3; k++) { const ix = x + 112 + (k - 1) * 18; ctx.globalAlpha = k <= tier ? 1 : 0.2; spr(GEARICON[i][k], ix, y + 9); ctx.globalAlpha = 1; }
-    }
-    text(t('gearHint'), C, 186, 8, '#bff');
-    addButton(C - 50, 204, 100, 22, t('back'), () => { G.state = 'title'; }, { color: '#3a6ad8', size: 9 });
     return;
   }
   if (st === 'select') {
     drawTitleBg(); overlay(0.5);
     text(t('select'), C, 18, 14, '#ffd23f');
-    const bw = 66, bh = 44, gap = 8, cols = 5, x0 = C - (cols * bw + (cols - 1) * gap) / 2;
+    const bw = 66, bh = 40, gap = 8, cols = 5, x0 = C - (cols * bw + (cols - 1) * gap) / 2;
     for (let i = 0; i < LEVELDEFS.length; i++) {
-      const x = x0 + (i % cols) * (bw + gap), y = 34 + Math.floor(i / cols) * (bh + 30);
+      const x = x0 + (i % cols) * (bw + gap), y = 30 + Math.floor(i / cols) * (bh + 18);
       const open = i < G.unlocked, th = THEMES[LEVELDEFS[i].theme];
       ctx.fillStyle = OUT; ctx.fillRect(px(x - 1), px(y - 1), px(bw + 2), px(bh + 3));
       const gr = ctx.createLinearGradient(0, px(y), 0, px(y + bh)); gr.addColorStop(0, th.sky[0]); gr.addColorStop(1, th.sky[1]);
       ctx.fillStyle = gr; ctx.fillRect(px(x), px(y), px(bw), px(bh));
       rect(x, y + bh - 9, bw, 9, th.base); rect(x, y + bh - 11, bw, 3, th.top);
-      if (open) { text(String(i + 1), x + bw / 2, y + 15, 15, '#fff'); text(TXT[LANG].names[i], x + bw / 2, y + bh - 16, 5.5, '#fff'); buttons.push({ x, y, w: bw, h: bh, action: () => startLevel(i, true) }); }
+      if (open) { text(String(i + 1), x + bw / 2, y + 15, 15, '#fff'); text(TXT[LANG].names[i], x + bw / 2, y + bh - 15, 5, '#fff'); buttons.push({ x, y, w: bw, h: bh, action: () => startLevel(i, true) }); }
       else { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(px(x), px(y), px(bw), px(bh)); text('🔒', x + bw / 2, y + bh / 2, 14, '#fff'); }
       if (isRescueLevel(i)) {
         const pi = (i + 1) / 3 - 1;
         if (G.cleared <= i) ctx.globalAlpha = 0.35;
-        spr(PRINCE[pi][0], x + bw - 14, y + bh - 20); ctx.globalAlpha = 1;
-        text('👑', x + bw - 6, y + bh - 22, 7, '#ffd23f');
+        spr(PRINCE[pi][0], x + bw - 13, y + 2); ctx.globalAlpha = 1;
+        text('👑', x + 9, y + 9, 8, '#ffd23f');
       }
     }
     addButton(C - 50, 210, 100, 20, t('back'), () => { G.state = 'title'; }, { color: '#3a6ad8', size: 9 });
@@ -1574,7 +1724,7 @@ function draw() {
     text(TXT[LANG].names[G.level], C, 72, 13, '#ffd23f');
     spr(heroSprite(0, 0, 0, 0), C - 30, 90); text('×  ' + G.lives, C + 12, 102, 12, '#fff');
     text('💡 ' + TXT[LANG].tips[G.level], C, 138, 8.5, '#bff');
-    text(t('princes') + ':', C, 162, 7, '#ddd'); drawPrinceRow(C - 32, 172, princesSaved(), false);
+    text(t('princes') + ':', C, 162, 7, '#ddd'); drawPrinceRow(C - 50, 172, princesSaved(), false);
     if (G.cp) text(t('fromCp'), C, 222, 8, '#aaa');
     return;
   }
@@ -1585,7 +1735,7 @@ function draw() {
       text('🎉 ' + t('win') + ' 🎉', C, 30, 20, '#ffd23f');
       text(t('winSub'), C, 54, 10, '#fff');
       spr(heroSprite(1, 0, Math.floor(G.frame / 15) % 2 ? 3 : 0, 0), C - 50, 76 - Math.abs(Math.sin(G.frame * 0.1)) * 6);
-      drawPrinceRow(C - 22, 80, 3, true);
+      drawPrinceRow(C - 30, 80, 5, true);
     } else text(t('over'), C, 60, 20, '#ff6b6b');
     text(t('score') + ': ' + G.score, C, 136, 12, '#fff');
     text(t('best') + ': ' + G.best, C, 154, 9, '#ffd23f');
@@ -1595,22 +1745,22 @@ function draw() {
     }
     return;
   }
-  const cx = Math.round(camX);
-  drawBackground(LV.theme, cx); drawTiles(cx); drawGoal(cx); drawEntities(cx); drawHero(cx);
+  const cx = Math.round(camX + (shake > 0 ? (Math.random() - 0.5) * 5 : 0));
+  drawBackground(LV.theme, cx); drawTiles(cx); drawGoal(cx); drawEntities(cx); drawBoss(cx); drawHero(cx);
   if (st === 'flag' && flagPhase === 3) {
     const pi = (G.level + 1) / 3 - 1;
     spr(PRINCE[pi][Math.floor(G.timer / 15) % 2], doorX() + 10 - cx, 208 - 26 - Math.abs(Math.sin(G.timer * 0.1 + 1)) * 10);
   }
   drawDarkness(cx);
   if (G.flash > 0) { ctx.fillStyle = `rgba(255,0,0,${G.flash / 60})`; ctx.fillRect(0, 0, cv.width, cv.height); }
-  for (const l of leaves) rect(l.x, l.y, 4, 2, l.ph > 3 ? '#8ad84a' : '#e8c040');
+  for (const l of leaves) rect(l.x, l.y, 4, 2, LV.theme === 'autumn' ? (l.ph > 3 ? '#e8502a' : '#ffb030') : (l.ph > 3 ? '#8ad84a' : '#e8c040'));
   drawFireworks(cx);
   if (st === 'flag' && flagPhase >= 2) {
     text(t('clear'), C, 62, 18, '#ffd23f');
     text(t('cheer'), C, 86, 11, '#fff');
     if (flagPhase === 3) text('👑 ' + t('rescued') + ' ' + TXT[LANG].prince[(G.level + 1) / 3 - 1] + '! 👑', C, 110, 11, '#ff8fc8');
   }
-  drawHUD();
+  drawHUD(); drawBossHUD();
   buttons.push({ x: VW - SAR - 26, y: 0, w: 26, h: 28, action: () => { if (G.state === 'play') G.paused = !G.paused; } });
   buttons.push({ x: VW - SAR - 54, y: 0, w: 26, h: 28, action: toggleMute });
   if (st === 'play') drawControls();
