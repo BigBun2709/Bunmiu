@@ -161,9 +161,12 @@ Trong App Store Connect → app Bunmiu:
 ## 8. Chính sách quyền riêng tư & trang hỗ trợ
 
 Apple bắt buộc có **link công khai** tới chính sách quyền riêng tư.
-Trang có sẵn trong `docs/privacy.html` (song ngữ Việt–Anh). Claude sẽ đăng trang này lên mạng
-(claude.ai artifact) — anh chỉ cần bấm **Share → công khai (Public)** rồi dán link vào App Store Connect
-ở cả **Privacy Policy URL** và **Support URL**.
+
+- Trang đã đăng: **https://claude.ai/artifact/JCXFvgVhkcDW93ZKiBi49P** (song ngữ Việt–Anh, email liên hệ: vinhvaa@gmail.com)
+- **Việc anh cần làm 1 lần:** mở link trên khi đã đăng nhập claude.ai → nút **Share/Chia sẻ** → bật chia sẻ **công khai (Public / Anyone with the link)**.
+- Kiểm tra: mở link bằng trình duyệt ẩn danh (chưa đăng nhập) — thấy nội dung là được.
+- Dán link này vào App Store Connect ở cả **Privacy Policy URL** và **Support URL**.
+- Bản gốc của trang nằm trong `docs/privacy.html`.
 
 ---
 

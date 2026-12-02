@@ -3,6 +3,7 @@
 #  TestFlight / App Store Connect. Không cần máy Mac riêng.
 #  Hướng dẫn chi tiết: docs/HUONG-DAN-DUA-LEN-APP-STORE.md
 # =====================================================================
+# Không có mục "triggering" → chỉ build khi anh bấm "Start new build".
 workflows:
   ios-app-store:
     name: Bunmiu iOS → App Store
@@ -20,9 +21,6 @@ workflows:
         XCODE_SCHEME: App
       node: 24
       xcode: latest
-    triggering:
-      # Chỉ build khi anh bấm "Start new build" (không tự chạy mỗi lần sửa code)
-      events: []
     scripts:
       - name: Cài thư viện
         script: npm ci

@@ -50,7 +50,10 @@ AN TOÀN CHO TRẺ EM
 game,phiêu lưu,nhảy,cổ điển,pixel,trẻ em,hoàng tử,đi cảnh,đánh trùm,platformer,retro,offline
 ```
 
-**Support URL / Marketing URL:** link trang chính sách quyền riêng tư (cùng một trang).
+**Privacy Policy URL / Support URL:**
+```
+https://claude.ai/artifact/JCXFvgVhkcDW93ZKiBi49P
+```
 
 **What's New (bản 1.0):**
 ```
