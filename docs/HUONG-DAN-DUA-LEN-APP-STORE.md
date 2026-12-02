@@ -162,7 +162,7 @@ Trong App Store Connect → app Bunmiu:
 
 Apple bắt buộc có **link công khai** tới chính sách quyền riêng tư.
 
-- Trang đã đăng: **https://claude.ai/artifact/JCXFvgVhkcDW93ZKiBi49P** (song ngữ Việt–Anh, email liên hệ: vinhvaa@gmail.com)
+- Trang đã đăng: **https://claude.ai/artifact/JCXFvgVhkcDW93ZKiBi49P** (song ngữ Việt–Anh, email liên hệ: vinhnguyen.vaa@gmail.com)
 - **Việc anh cần làm 1 lần:** mở link trên khi đã đăng nhập claude.ai → nút **Share/Chia sẻ** → bật chia sẻ **công khai (Public / Anyone with the link)**.
 - Kiểm tra: mở link bằng trình duyệt ẩn danh (chưa đăng nhập) — thấy nội dung là được.
 - Dán link này vào App Store Connect ở cả **Privacy Policy URL** và **Support URL**.
