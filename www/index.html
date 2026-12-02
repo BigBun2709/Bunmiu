@@ -590,8 +590,8 @@ const LEVELDEFS = [
   { theme: 'desert', body: 135, seed: 8, chunks: { flat: 2, qrow: 2, cannon: 3, spikes: 3, plateau: 2, gap: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bee' },
   { theme: 'sky', body: 130, seed: 5, chunks: { platforms: 3, movers: 3, gap: 2, flyers: 2, qrow: 1 }, foes: { slime: 1 }, flyer: 'bee', lowgrav: true },
   { theme: 'snow', body: 140, seed: 41, chunks: { flat: 2, qrow: 2, fallers: 2, gap: 2, stairs: 2, pillars: 1, spring: 1 }, foes: { frog: 2, slime: 1, beetle: 1 }, flyer: 'bat', ice: true },
-  { theme: 'night', body: 145, seed: 24, chunks: { flat: 2, qrow: 2, flyers: 3, platforms: 2, gap: 2, bridge: 1 }, foes: { slime: 2, beetle: 1 }, flyer: 'bat', darkness: 0.62 },
-  { theme: 'deep', body: 150, seed: 40, chunks: { fallers: 3, cannon: 2, flyers: 2, qrow: 2, gap: 2, pillars: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bat', darkness: 0.8 },
+  { theme: 'night', body: 145, seed: 24, chunks: { flat: 2, qrow: 2, flyers: 3, platforms: 2, gap: 2, bridge: 1 }, foes: { slime: 2, beetle: 1 }, flyer: 'bat', darkness: 0.5 },
+  { theme: 'deep', body: 150, seed: 40, chunks: { fallers: 3, cannon: 2, flyers: 2, qrow: 2, gap: 2, pillars: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bat', darkness: 0.6 },
   { theme: 'castle', body: 155, seed: 41, chunks: { firebar: 3, movers: 3, cannon: 2, spikes: 2, gap: 1, qrow: 1 }, foes: { beetle: 2, slime: 1 }, flyer: 'bat' },
 ];
 const FOES = [{ slime: 1 }, { slime: 2, frog: 2, spitter: 1 }, { slime: 2, beetle: 1, spitter: 1 }, { slime: 2, frog: 1, spitter: 1 },
@@ -1364,7 +1364,7 @@ function drawFlip(img, x, y) {
   ctx.save(); const cy = px(y + (img.height - 2) / 2);
   ctx.translate(0, cy); ctx.scale(1, -1); ctx.translate(0, -cy); spr(img, x, y); ctx.restore();
 }
-function drawEntities(cx) {
+function drawEntities(cx, threatsOnly) {
   for (const it of items) {
     if (it.loot && it.life < 120 && G.frame % 8 < 4) continue;
     const img = it.type === 'gear' ? GEARICON[it.slot][it.tier] : it.type === 'potion' ? POTION : it.type === 'bag' ? COIN[0] : { apple: APPLE, chili: CHILI, star: STAR, heart: HEART }[it.type];
@@ -1394,6 +1394,7 @@ function drawEntities(cx) {
     ctx.globalAlpha = 1;
     if (e.maxhp > 1 && !e.dead && e.hp < e.maxhp) { rect(e.x - cx - 1, e.y - 6, e.w + 2, 4, OUT); rect(e.x - cx, e.y - 5, e.w * e.hp / e.maxhp, 2, '#ff4040'); }
   }
+  if (threatsOnly) return;
   for (const b of bars) {
     if (Math.abs(b.cx - cx - VW / 2) > VW) continue;
     for (let i = 0; i < b.n; i++) spr(FIREB[(Math.floor(G.frame / 3) + i) % 4], b.cx + Math.cos(b.a) * i * 8 - 4 - cx, b.cy + Math.sin(b.a) * i * 8 - 4);
@@ -1416,9 +1417,21 @@ function drawFireworks(offX) {
 function drawDarkness(cx) {
   const dk = LV.def.darkness; if (!dk) return;
   const hx = (hero.x + hero.w / 2 - cx) * S, hy = (hero.y + hero.h / 2) * S;
-  const g = ctx.createRadialGradient(hx, hy, 34 * S, hx, hy, 105 * S);
+  const g = ctx.createRadialGradient(hx, hy, 55 * S, hx, hy, 150 * S);
   g.addColorStop(0, 'rgba(0,0,10,0)'); g.addColorStop(1, `rgba(0,0,10,${dk})`);
   ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+  // quái, đạn và vật phẩm rơi luôn phát sáng để nhìn thấy trong bóng tối
+  for (const e of enemies) {
+    if (!e.active || e.dead || e.x - cx > VW + 20 || e.x - cx < -30) continue;
+    ctx.globalAlpha = 0.28 + Math.sin(G.frame * 0.15 + e.ph) * 0.08;
+    circle(e.x + e.w / 2 - cx, e.y + e.h / 2, Math.max(e.w, e.h) * 0.9, '#ff5050');
+  }
+  for (const sh of shots) { ctx.globalAlpha = 0.45; circle(sh.x + sh.w / 2 - cx, sh.y + sh.h / 2, 9, sh.type === 'orb' ? '#e080ff' : '#ffb040'); }
+  for (const it of items) if (it.loot) { ctx.globalAlpha = 0.35; circle(it.x + 7 - cx, it.y + 7, 12, '#fff0a0'); }
+  ctx.globalAlpha = 0.85;
+  drawEntities(cx, true);
+  ctx.globalAlpha = 1;
+  drawHero(cx);
 }
 function btnBox(x, y, w, h, fill) {
   ctx.fillStyle = fill || 'rgba(0,0,0,0.35)'; ctx.fillRect(px(x), px(y), px(w), px(h));
